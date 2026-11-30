@@ -1,6 +1,6 @@
 .topbar {
   display: flex;
-  min-height: 118px;
+  min-height: 124px;
   align-items: center;
   justify-content: space-between;
   gap: 30px;
@@ -12,9 +12,9 @@
 
 .topbar-home-logo {
   display: grid;
-  width: 66px;
-  height: 66px;
-  flex: 0 0 66px;
+  width: 72px;
+  height: 72px;
+  flex: 0 0 72px;
   place-items: center;
   border: 1px solid var(--line);
   border-radius: 6px;
@@ -46,7 +46,7 @@
 
 .topbar-link-placeholder,
 .player-search {
-  height: 57px;
+  height: 62px;
   border: 1px solid #47385e;
   border-radius: 6px;
   background: rgba(27, 23, 38, .94);
@@ -76,7 +76,7 @@
 .topbar-player-id {
   display: block;
   overflow: hidden;
-  font-size: 13px;
+  font-size: 14px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -103,7 +103,7 @@
   outline: 0;
   background: transparent;
   color: var(--text);
-  font-size: 16px;
+  font-size: 18px;
 }
 
 .player-search input::placeholder {
@@ -133,10 +133,10 @@
   }
 
   .topbar-home-logo {
-    width: 51px;
-    height: 51px;
-    flex-basis: 51px;
-    font-size: 34px;
+    width: 55px;
+    height: 55px;
+    flex-basis: 55px;
+    font-size: 36px;
   }
 
   .topbar-links {
@@ -146,19 +146,19 @@
 
   .topbar-link-placeholder {
     width: auto;
-    height: 51px;
+    height: 55px;
     flex: 1;
   }
 
   .player-search {
     width: 40%;
-    height: 51px;
+    height: 55px;
     gap: 9px;
     padding: 0 12px;
   }
 
   .player-search input {
-    font-size: 15px;
+    font-size: 16px;
   }
 
   .player-search-icon {
@@ -186,8 +186,8 @@
 }
 
 .topbar-player-avatar {
-  width: 48px;
-  height: 48px;
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
   object-fit: cover;
   border: 1px solid #47385e;
@@ -195,7 +195,7 @@
 }
 
 .topbar-player-name {
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 600;
   color: #eafff2;
   max-width: 120px;
@@ -205,7 +205,7 @@
 }
 
 .topbar-player-id {
-  font-size: 12px;
+  font-size: 13px;
   color: #6ee7a3;
   font-family: ui-monospace, monospace;
   padding-left: 8px;

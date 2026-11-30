@@ -32,6 +32,11 @@ export function getText(record: MatchRecord | null | undefined, ...keys: string[
   return null;
 }
 
+export function getPlayerName(player: MatchRecord, index: number) {
+  return getText(player, 'personaname', 'player_name', 'name')
+    || `Игрок ${getNumber(player, 'account_id') ?? index + 1}`;
+}
+
 export function formatMatchTime(seconds: number) {
   const safeSeconds = Math.max(0, Math.floor(seconds));
   const minutes = Math.floor(safeSeconds / 60);

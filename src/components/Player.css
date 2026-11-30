@@ -1,6 +1,6 @@
 .player-tool {
-  width: min(100%, 1080px);
-  padding: 26px;
+  width: min(100%, 1160px);
+  padding: 30px;
   border: 1px solid var(--line);
   border-radius: 5px;
   background: rgba(27, 23, 38, .96);
@@ -22,7 +22,7 @@
 .player-tool-kicker {
   margin: 0 0 5px;
   color: var(--accent);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 1px;
 }
@@ -33,20 +33,20 @@
 }
 
 .player-tool-heading h2 {
-  font-size: 22px;
+  font-size: 24px;
 }
 
 .player-tool-method {
   color: var(--muted);
   font-family: monospace;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .player-form label {
   display: block;
   margin-bottom: 8px;
   color: #c7b7d3;
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .player-form-controls {
@@ -56,7 +56,7 @@
 .player-form input {
   width: min(100%, 420px);
   min-width: 0;
-  height: 42px;
+  height: 46px;
   padding: 0 12px;
   border: 1px solid var(--line);
   border-radius: 4px;
@@ -71,13 +71,13 @@
 
 .player-form button {
   min-width: 112px;
-  height: 42px;
+  height: 46px;
   padding: 0 16px;
   border: 0;
   border-radius: 4px;
   background: var(--accent);
   color: #171120;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   cursor: pointer;
 }
@@ -90,7 +90,7 @@
 .player-message {
   margin: 18px 0 0;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .player-error {
@@ -113,11 +113,11 @@
 .player-summary p {
   margin: 0 0 4px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .player-summary h3 {
-  font-size: 16px;
+  font-size: 18px;
 }
 
 .player-metrics {
@@ -146,7 +146,7 @@
 
 .player-metric-heading h3 {
   margin: 0;
-  font-size: 15px;
+  font-size: 17px;
   line-height: 1.35;
 }
 
@@ -155,7 +155,7 @@
   padding: 4px 6px;
   background: #47385e;
   color: var(--accent-strong);
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 700;
 }
 
@@ -169,21 +169,21 @@
 .player-metric-main p {
   margin: 0 0 5px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .player-metric-main strong {
   display: block;
   overflow: hidden;
   color: var(--text);
-  font-size: 16px;
+  font-size: 18px;
   font-variant-numeric: tabular-nums;
   text-overflow: ellipsis;
 }
 
 .player-metric-main > div:first-child strong {
   color: var(--accent);
-  font-size: 20px;
+  font-size: 22px;
 }
 
 .player-percentiles {
@@ -212,12 +212,12 @@
 .player-percentile span {
   margin-bottom: 4px;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .player-percentile strong {
   color: #d7cce0;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .player-json {
@@ -228,7 +228,7 @@
 .player-json summary {
   padding: 14px 0 10px;
   color: var(--accent);
-  font-size: 12px;
+  font-size: 13px;
   cursor: pointer;
 }
 
@@ -241,7 +241,7 @@
   border-radius: 4px;
   background: #100d18;
   color: #d7cce0;
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.55;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -265,13 +265,13 @@
   display: flex;
   align-items: center;
   gap: 18px;
-  min-height: 118px;
-  padding: 14px 18px;
+  min-height: 128px;
+  padding: 16px 20px;
 }
 
 .player-rank-avatar {
-  width: 92px;
-  height: 92px;
+  width: 100px;
+  height: 100px;
   object-fit: contain;
 }
 
@@ -279,25 +279,25 @@
 .player-section-heading h3 {
   margin: 4px 0 0;
   color: var(--text);
-  font-size: 16px;
+  font-size: 18px;
 }
 
 .player-rank-card p {
   margin: 6px 0 0;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .player-section-label {
   color: var(--accent);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 1px;
   text-transform: uppercase;
 }
 
 .player-stat-section {
-  padding: 18px;
+  padding: 20px;
 }
 
 .player-section-heading {
@@ -312,7 +312,7 @@
 
 .player-section-count {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .recent-form {
@@ -325,10 +325,10 @@
 .recent-form-game {
   display: grid;
   min-width: 18px;
-  height: 34px;
+  height: 38px;
   place-items: center;
   border-radius: 3px;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 800;
 }
 
@@ -358,11 +358,11 @@
 
 .match-row {
   display: grid;
-  grid-template-columns: 38px minmax(120px, 1fr) 92px 74px 86px auto;
+  grid-template-columns: 42px minmax(140px, 1fr) 100px 82px 94px auto;
   align-items: center;
   gap: 10px;
-  min-height: 48px;
-  padding: 5px 8px;
+  min-height: 56px;
+  padding: 7px 10px;
   background: rgba(16, 13, 24, .72);
   border-radius: 4px;
 }
@@ -370,21 +370,21 @@
 .match-row img,
 .hero-stat img,
 .relation-row img {
-  width: 38px;
-  height: 38px;
+  width: 42px;
+  height: 42px;
   border-radius: 4px;
   object-fit: cover;
 }
 
 .hero-fallback {
   display: grid;
-  width: 38px;
-  height: 38px;
+  width: 42px;
+  height: 42px;
   place-items: center;
   border-radius: 4px;
   background: #47385e;
   color: var(--accent-strong);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
 }
 
@@ -413,7 +413,7 @@
 .relation-row span {
   margin-top: 3px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .match-kda,
@@ -423,25 +423,25 @@
 
 .match-networth {
   color: var(--accent-strong);
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .match-result {
   padding: 7px 5px;
   border-radius: 3px;
   text-align: center;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
 }
 
 .match-details-toggle {
-  min-height: 32px;
-  padding: 0 9px;
+  min-height: 36px;
+  padding: 0 11px;
   border: 1px solid var(--line);
   border-radius: 3px;
   background: #30283e;
   color: var(--accent-strong);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
@@ -459,11 +459,11 @@
 
 .hero-stat {
   display: grid;
-  grid-template-columns: 42px minmax(0, 1fr) 44px;
+  grid-template-columns: 46px minmax(0, 1fr) 48px;
   align-items: center;
   gap: 10px;
-  min-height: 52px;
-  padding: 7px;
+  min-height: 58px;
+  padding: 8px;
   background: rgba(16, 13, 24, .72);
   border-radius: 4px;
 }
@@ -471,7 +471,7 @@
 .hero-stat b {
   color: var(--accent-strong);
   text-align: right;
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .relation-grid {
@@ -482,12 +482,12 @@
 
 .relation-row {
   display: grid;
-  grid-template-columns: 38px minmax(0, 1fr);
+  grid-template-columns: 42px minmax(0, 1fr);
   grid-template-rows: auto auto;
   column-gap: 10px;
   align-items: center;
-  min-height: 46px;
-  padding: 5px 8px;
+  min-height: 52px;
+  padding: 6px 10px;
   background: rgba(16, 13, 24, .72);
   border-radius: 4px;
 }
@@ -498,7 +498,7 @@
 
 .relation-row strong {
   align-self: end;
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .relation-row span {
@@ -508,7 +508,7 @@
 .player-empty {
   margin: 0;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 13px;
 }
 
 @media (max-width: 700px) {
@@ -537,7 +537,7 @@
   }
 
   .match-row {
-    grid-template-columns: 38px minmax(90px, 1fr) 74px 70px auto;
+    grid-template-columns: 42px minmax(90px, 1fr) 78px 72px auto;
   }
 
   .match-networth {
