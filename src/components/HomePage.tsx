@@ -13,7 +13,7 @@ function HomePage({ onSearch }: HomePageProps) {
       </div>
       <Search
         onSearch={onSearch}
-        placeholder="Введите ID игрока"
+        placeholder="Введите ID или ник игрока"
       />
     </section>
   );
