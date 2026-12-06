@@ -12,6 +12,25 @@ import Scoreboard from './Scoreboard';
 import type { ItemAsset, MatchInfoProps, MatchRecord } from './types';
 import './MatchInfo.css';
 
+//переменные для фильтрации
+//=======================================================
+const TEAM_NAMES: Record<number, string> = {
+  0: 'Тайный Король',
+  1: 'Архиматерь',
+};
+
+
+const TEAMS: Record<number, { name: string; patronImage: string }> = {
+  0: {
+    name: 'Тайный Король',
+    patronImage: 'https://assets-bucket.deadlock-api.com/assets-api-res/images/npcs/patron_hiddenking.webp',
+  },
+  1: {
+    name: 'Архиматерь',
+    patronImage: 'https://assets-bucket.deadlock-api.com/assets-api-res/images/npcs/patron_archmother.webp',
+  },
+};
+//==========================================================
 function MatchInfo({ accountId, matchId, heroesById }: MatchInfoProps) {
   const [metadata, setMetadata] = useState<MatchRecord | null>(null);
   const [itemsById, setItemsById] = useState<ReadonlyMap<number, ItemAsset>>(new Map());
@@ -110,6 +129,14 @@ function MatchInfo({ accountId, matchId, heroesById }: MatchInfoProps) {
   const winner = getNumber(metadata, 'winning_team', 'winner_team')
     ?? getNumber(matchInfo, 'winning_team', 'winner_team');
 
+  //Организация игроков по командам для оформления на странице с инфой
+  const teamOrder = winner === 1 ? [1, 0] : [0, 1];
+  const playersByTeam: [typeof players, typeof players] = [[], []];
+  for (const p of players) {
+    const team = getNumber(p, 'team');
+    playersByTeam[team === 1 ? 1 : 0].push(p);
+  }
+
   return (
     <div className="match-info-panel">
       <header className="match-info-header">
@@ -119,22 +146,51 @@ function MatchInfo({ accountId, matchId, heroesById }: MatchInfoProps) {
         </div>
         <div className="match-info-summary">
           {duration !== null && <span>Длительность <strong>{Math.floor(duration / 60)}:{(duration % 60).toString().padStart(2, '0')}</strong></span>}
-          {winner !== null && <span>Победитель <strong>Команда {winner + 1}</strong></span>}
         </div>
       </header>
-      {assetsWarning && <p className="match-info-warning" role="status">{assetsWarning}</p>}
-      {players.length > 0 ? (
-        <>
-          <Scoreboard players={players} heroesById={heroesById} itemsById={itemsById} />
-          <MatchInfoSections
-            metadata={metadata}
-            players={players}
-            heroesById={heroesById}
-            itemsById={itemsById}
-            accountId={accountId}
-          />
-        </>
-      ) : <p className="match-info-muted">Список игроков в metadata не найден.</p>}
+    {assetsWarning && <p className="match-info-warning" role="status">{assetsWarning}</p>}
+
+    {players.length > 0 ? (
+      <>
+        {teamOrder.map((teamIdx) => {
+          const teamPlayers = playersByTeam[teamIdx];
+          if (teamPlayers.length === 0) return null;
+          const isWinner = winner === teamIdx;
+          const team = TEAMS[teamIdx];
+          return (
+            <section
+              key={teamIdx}
+              className={`match-team team-${teamIdx}${isWinner ? ' is-winner' : ''}`}
+            >
+              <h4 className="match-team-title">
+              <img
+              className="match-team-patron"
+              src={team.patronImage}
+              alt={team.name}
+              loading="lazy"
+                />
+                <span className="match-team-dot" />
+                {TEAM_NAMES[teamIdx]}
+                {isWinner && <span className="match-team-badge">Победа</span>}
+              </h4>
+              <Scoreboard
+                players={teamPlayers}
+                heroesById={heroesById}
+                itemsById={itemsById}
+              />
+            </section>
+          );
+        })}
+
+        <MatchInfoSections
+          metadata={metadata}
+          players={players}
+          heroesById={heroesById}
+          itemsById={itemsById}
+          accountId={accountId}
+        />
+      </>
+    ) : <p className="match-info-muted">Список игроков в metadata не найден.</p>}
     </div>
   );
 }
