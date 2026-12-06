@@ -100,14 +100,14 @@
 
 .match-scoreboard-player img,
 .match-scoreboard-player .hero-fallback {
-  width: 32px;
-  height: 32px;
+  width: 64px;
+  height: 64px;
 }
 
 .match-scoreboard-player strong,
 .match-scoreboard-player span {
   display: block;
-  max-width: 180px;
+  max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -135,13 +135,13 @@
   flex-wrap: wrap;
   gap: 4px;
   min-width: 180px;
+  width: 334px;
 }
 
 .match-item-chip {
-  display: inline-flex;
+  display: grid;
   align-items: center;
-  gap: 4px;
-  padding: 4px 6px;
+  padding: 2px 2px;
   border-radius: 3px;
   background: #30283e;
   color: #d7cce0;
@@ -149,8 +149,8 @@
 }
 
 .match-item-chip img {
-  width: 16px;
-  height: 16px;
+  width: 48px;
+  height: 48px;
   border-radius: 2px;
   object-fit: contain;
 }

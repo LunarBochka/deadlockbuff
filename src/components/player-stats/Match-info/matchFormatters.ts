@@ -73,6 +73,6 @@ export function getLatestSnapshot(player: MatchRecord) {
 
 export function getItemImage(item: MatchRecord | undefined) {
   const images = asRecord(item?.images);
-  return getText(item, 'image_webp', 'image', 'icon')
-    || getText(images, 'icon_image_small_webp', 'icon_image_small', 'image_webp', 'image');
+  return getText(item, 'shop_image_webp', 'shop_image')
+    || getText(images, 'shop_image_webp', 'shop_image');
 }

@@ -118,10 +118,10 @@ function usePlayerStats(accountId: string) {
         } else {
           setError(null);
         }
-
+//Установка количества последних матчей
         setData({
           rank,
-          matches: matches.slice(0, 20),
+          matches: matches.slice(0, 8),
           heroes,
           mates,
           enemies,
