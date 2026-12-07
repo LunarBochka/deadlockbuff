@@ -43,7 +43,7 @@
 
 .match-page-warning {
   margin: 0 0 10px;
-  color: #e5b66b;
+  color: var(--warning);
   font-size: 13px;
 }
 

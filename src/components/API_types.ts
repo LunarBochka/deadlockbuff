@@ -30,4 +30,10 @@ export interface Topbarprofile {
     account_id: string | number;
     personaname: string;
     avatarfull: string;
-} 
+}
+
+export interface SteamSearchProfile {
+    account_id: number;
+    personaname: string;
+    avatarfull: string;
+}
