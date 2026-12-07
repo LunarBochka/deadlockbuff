@@ -9,10 +9,15 @@ body {
   min-width: 320px;
   background: #100d18;
   color: #f2edf7;
+  color-scheme: dark;
   font-family: 'DM Sans', 'Segoe UI', sans-serif;
   font-size: 18px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+.dashboard-shell[data-theme='light'] {
+  color-scheme: light;
 }
 
 button,

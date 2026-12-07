@@ -9,8 +9,8 @@ type TopHeroesProps = {
 
 function TopHeroes({ heroes, heroesById }: TopHeroesProps) {
   const topHeroes = [...heroes]
-    .sort((a, b) => b.matches_played - a.matches_played)
-    .slice(0, 6);
+    .sort((a, b) => b.matches_played - a.matches_played) // сортирует героев по количеству игр
+    .slice(0, 6); // оставляет шесть самых популярных героев
 
   return (
     <section className="player-stat-section" aria-label="Топ героев">
@@ -24,12 +24,12 @@ function TopHeroes({ heroes, heroesById }: TopHeroesProps) {
       {topHeroes.length > 0 ? (
         <div className="hero-grid">
           {topHeroes.map((heroStat) => {
-            const hero = heroesById.get(heroStat.hero_id);
-            const winrate = getWinRate(heroStat.wins, heroStat.matches_played);
+            const hero = heroesById.get(heroStat.hero_id); // находит данные героя по id
+            const winrate = getWinRate(heroStat.wins, heroStat.matches_played); // вычисляет процент побед
 
             return (
               <div className="hero-stat" key={heroStat.hero_id}>
-                <HeroIcon hero={hero} />
+                <HeroIcon hero={hero} /> {/* ИКОНОЧКА */}
                 <div>
                   <strong>{hero?.name || `Герой ${heroStat.hero_id}`}</strong>
                   <span>{heroStat.matches_played} игр • {winrate}% побед</span>
