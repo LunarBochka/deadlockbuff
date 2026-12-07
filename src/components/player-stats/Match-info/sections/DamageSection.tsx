@@ -78,21 +78,21 @@ function DamageSection({ players, metadata }: DamageSectionProps) {
         <div className="match-chart">
           <ResponsiveContainer width="100%" height={260}>
             <BarChart data={data} margin={{ top: 8, right: 12, bottom: 4, left: 8 }}>
-              <CartesianGrid stroke="#373044" strokeDasharray="3 3" />
+              <CartesianGrid stroke="var(--line)" strokeDasharray="3 3" />
               <XAxis
                 dataKey="name"
-                tick={{ fill: '#d7cce0', fontSize: 9 }}
+                tick={{ fill: 'var(--text-strong)', fontSize: 9 }}
                 interval={0}
                 angle={-20}
                 textAnchor="end"
                 height={58}
               />
-              <YAxis tick={{ fill: '#a69bb4', fontSize: 10 }} />
+              <YAxis tick={{ fill: 'var(--muted)', fontSize: 10 }} />
               <Tooltip
-                contentStyle={{ background: '#1b1726', border: '1px solid #47385e' }}
+                contentStyle={{ background: 'var(--panel)', border: '1px solid var(--line)' }}
                 formatter={(value) => formatMatchNumber(Number(value ?? 0))}
               />
-              <Bar dataKey="damage" name="Урон" fill="#ed8a9d" />
+              <Bar dataKey="damage" name="Урон" fill="var(--chart-damage)" />
             </BarChart>
           </ResponsiveContainer>
         </div>

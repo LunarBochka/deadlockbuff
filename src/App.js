@@ -1,4 +1,5 @@
 import './App.css';
+import { useEffect, useState } from 'react';
 import {
   BrowserRouter,
   Outlet,
@@ -38,6 +39,13 @@ function MatchRoute() {
 
 function AppLayout() {
   const navigate = useNavigate();
+  const [theme, setTheme] = useState(() => (
+    localStorage.getItem('deadlockbuff-theme') === 'light' ? 'light' : 'dark'
+  ));
+
+  useEffect(() => {
+    localStorage.setItem('deadlockbuff-theme', theme);
+  }, [theme]);
 
   const openPlayer = (query) => {
     const trimmedQuery = query.trim();
@@ -49,9 +57,14 @@ function AppLayout() {
   const goHome = () => navigate('/');
 
   return (
-    <div className="dashboard-shell">
+    <div className="dashboard-shell" data-theme={theme}>
       <main className="main-content">
-        <Topbar onSearch={openPlayer} onHome={goHome} />
+        <Topbar
+          onSearch={openPlayer}
+          onHome={goHome}
+          isLightTheme={theme === 'light'}
+          onToggleTheme={() => setTheme((current) => (current === 'dark' ? 'light' : 'dark'))}
+        />
         <Outlet context={openPlayer} />
       </main>
     </div>

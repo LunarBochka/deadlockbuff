@@ -1,23 +1,17 @@
 import './Topbar.css';
-import { useState, type KeyboardEvent } from 'react';
 import useTopbarmicroprofiles from './Topbar_magic';
 import TopbarPlayerLink from './Topbar_card';
+import Search from './Search';
 
 //жопа
 type TopbarProps = {
   onSearch: (query: string) => void;
   onHome: () => void;
+  isLightTheme: boolean;
+  onToggleTheme: () => void;
 };
 
-function Topbar({ onSearch, onHome }: TopbarProps) {
-  const [value, setValue] = useState('');
-
-  const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
-    if (event.key === 'Enter') {
-      onSearch(value);
-    }
-  };
-
+function Topbar({ onSearch, onHome, isLightTheme, onToggleTheme }: TopbarProps) {
   const { bratva, loading, error, ids: IDs } = useTopbarmicroprofiles();
 
   return (
@@ -53,17 +47,20 @@ function Topbar({ onSearch, onHome }: TopbarProps) {
           ))}
         </div>
       )}
-      <label className="player-search">
-        <span className="player-search-icon" aria-hidden="true">⌕</span>
-        <input
-          aria-label="Поиск игрока по ID"
-          placeholder="Поиск игрока по ID"
-          type="search"
-          value={value}
-          onChange={(event) => setValue(event.target.value)}
-          onKeyDown={handleKeyDown}
-        />
-      </label>
+      <button
+        className="theme-toggle"
+        type="button"
+        aria-label={isLightTheme ? 'Включить тёмную тему' : 'Включить светлую тему'}
+        aria-pressed={isLightTheme}
+        title={isLightTheme ? 'Тёмная тема' : 'Светлая тема'}
+        onClick={onToggleTheme}
+      >
+        <span aria-hidden="true">{isLightTheme ? '☾' : '☀'}</span>
+      </button>
+      <Search
+        onSearch={onSearch}
+        placeholder="ID или ник игрока"
+      />
     </header>
   );
 }
