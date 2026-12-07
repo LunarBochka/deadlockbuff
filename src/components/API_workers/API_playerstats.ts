@@ -41,8 +41,8 @@ function getSettledData<T>(
 }
 
 function usePlayerStats(accountId: string) {
-  const [data, setData] = useState<PlayerStatsData>(emptyData);
-  const [loading, setLoading] = useState(false);
+  const [data, setData] = useState<PlayerStatsData>(emptyData); //хранит загруженную статистику и по стоку используется emtyData
+  const [loading, setLoading] = useState(false); 
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -52,11 +52,11 @@ function usePlayerStats(accountId: string) {
       return;
     }
 
-    let cancelled = false;
+    let cancelled = false;  // флаг нужен чтобы не обновлять состояние если эффект устарел
     setLoading(true);
     setError(null);
 
-    Promise.allSettled([
+    Promise.allSettled([   //запускает неск запросов и в отличие от promise.all ошибка одного запроса не отменяет остальные
       deadlockApi.get(`/v1/players/${encodeURIComponent(accountId)}/rank`),
       deadlockApi.get(`/v1/players/${encodeURIComponent(accountId)}/match-history`),
       deadlockApi.get('/v1/players/hero-stats', { params: { account_ids: accountId } }),
@@ -78,31 +78,33 @@ function usePlayerStats(accountId: string) {
       ]) => {
         if (cancelled) return;
 
-        const rank = getSettledData<RankData | null>(rankResult, null);
-        const matches = getSettledData<MatchHistoryEntry[]>(matchesResult, []);
+        const rank = getSettledData<RankData | null>(rankResult, null); //извлекает данные из результатов.
+        const matches = getSettledData<MatchHistoryEntry[]>(matchesResult, []); //Если конкретный запрос завершился ошибкой, getSettledData подставляет безопасное значение:null
         const heroes = getSettledData<HeroStatEntry[]>(heroesResult, []);
         const mates = getSettledData<MateStatEntry[]>(matesResult, []);
         const enemies = getSettledData<EnemyStatEntry[]>(enemiesResult, []);
         const heroAssets = getSettledData<HeroAsset[]>(heroAssetsResult, []);
         const rankAssets = getSettledData<RankAsset[]>(rankAssetsResult, []);
 
-        const relationIds = Array.from(new Set([
-          ...mates.map((entry) => entry.mate_id),
-          ...enemies.map((entry) => entry.enemy_id),
+        const relationIds = Array.from(new Set([  //собирает id игроков
+          ...mates.map((entry) => entry.mate_id), //map берёт id из каждой записи Set удаляет повторы
+          ...enemies.map((entry) => entry.enemy_id),// Array.from превращает результат обратно в массив.
         ]));
 
-        let playerProfiles: Record<number, SteamProfileEntry> = {};
-        if (relationIds.length > 0) {
+        let playerProfiles: Record<number, SteamProfileEntry> = {}; //массив ключ - id значение - стим профиль
+        if (relationIds.length > 0) { //запрашивает профили только если список id не пуст
           try {
-            const profileResponse = await deadlockApi.get('/v1/players/steam', {
+            const profileResponse = await deadlockApi.get('/v1/players/steam', { // запрашивает Steam-профили по списку id соединённому запятыми
               params: { account_ids: Array.from(new Set(relationIds)).join(',') },
             });
             const profiles = profileResponse.data as SteamProfileEntry[];
-            playerProfiles = Object.fromEntries(profiles.map((profile) => [profile.account_id, profile]));
+            playerProfiles = Object.fromEntries(profiles.map((profile) => [profile.account_id, profile])); //преобразует массив профилей в объект вида id => профиль
           } catch (profileError) {
             console.error('Не удалось загрузить профили союзников и врагов:', profileError);
           }
         }
+
+        if (cancelled) return;
 
         const allFailed = [
           rankResult,
@@ -111,15 +113,15 @@ function usePlayerStats(accountId: string) {
           matesResult,
           enemiesResult,
           heroAssetsResult,
-          rankAssetsResult,
-        ].every((result) => result.status === 'rejected');
+          rankAssetsResult, //проверка на ошибку каждого запроса
+        ].every((result) => result.status === 'rejected'); //метод every возвращает true только если условие выполнено для каждого результата
         if (allFailed) {
           setError('Не удалось загрузить статистику игрока');
         } else {
           setError(null);
         }
 
-        setData({
+        setData({ //сохраняет данные
           rank,
           matches: matches.slice(0, 20),
           heroes,
@@ -131,7 +133,7 @@ function usePlayerStats(accountId: string) {
         });
       })
       .finally(() => {
-        if (!cancelled) setLoading(false);
+        if (!cancelled) setLoading(false); //отключение загрузки
       });
 
     return () => {
@@ -139,7 +141,7 @@ function usePlayerStats(accountId: string) {
     };
   }, [accountId]);
 
-  return { data, loading, error };
+  return { data, loading, error }; // возврат данных
 }
 
 export default usePlayerStats;
