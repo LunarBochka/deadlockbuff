@@ -20,7 +20,7 @@ function HomeRoute() {
   return <HomePage onSearch={openPlayer} />;
 }
 
-function PlayerRoute() {
+function PlayerRoute() {//жопа
   const { accountId } = useParams();
 
   return accountId ? <PlayerPage accountId={accountId} /> : null;
