@@ -22,7 +22,7 @@ function Search({ onSearch, placeholder = 'Поиск...' }: SearchProps) {
 
     if (event.key !== 'Enter') return;
 
-    event.preventDefault();   //Предотвращает стандартное поведение клавиши ЭНТЕР (Enter)
+    event.preventDefault();   //предотвращает стандартное поведение клавиши ЭНТЕР (Enter)
     const query = value.trim();
     if (!query || loading) return;
 
