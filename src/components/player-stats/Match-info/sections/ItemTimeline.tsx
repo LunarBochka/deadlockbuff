@@ -31,7 +31,6 @@ function ItemTimeline({ players, heroesById, itemsById }: ItemTimelineProps) {
       .filter((purchase) =>
         purchase.itemId !== null && itemsById.get(purchase.itemId)?.type !== 'ability')
       .sort((left, right) => (left.time ?? 0) - (right.time ?? 0));
-
     return { player, index, hero, purchases };
   });
 

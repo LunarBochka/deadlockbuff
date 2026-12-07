@@ -86,7 +86,7 @@ function Scoreboard({ players, heroesById, itemsById }: ScoreboardProps) {
                               title={item?.name || `Предмет ${itemId}`}
                             >
                               {image && <img src={image} alt="" />}
-                              {item?.name || `#${itemId}`}
+                              
                             </span>
                           );
                         })}
