@@ -11,7 +11,7 @@ type MatchPageProps = {
   matchId: number;
 };
 
-// Преобразует данные героев API, пропуская записи без id или имени
+// Преобразует данные героев API пропуская записи без id или имени
 function parseHeroAssets(data: unknown): HeroAsset[] {
   // Извлекает обязательные поля каждого героя и проверяет их наличие
   return asRecords(data).flatMap((asset) => {

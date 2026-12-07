@@ -16,11 +16,11 @@ function getPlayerItems(
   return asRecords(player.items)
     .filter((item) => {
       const soldTime = getNumber(item, 'sold_time_s', 'sold_time');
-      return soldTime === null || soldTime === 0; // Оставляет предметы, не проданные к концу матча
+      return soldTime === null || soldTime === 0; // оставляет предметы не проданные к концу матча
     })
     .map((item) => getNumber(item, 'item_id', 'id'))
     .filter((itemId): itemId is number =>
-      itemId !== null && itemsById.get(itemId)?.type !== 'ability'); // Исключает способности из списка предметов
+      itemId !== null && itemsById.get(itemId)?.type !== 'ability'); // исключает способности из списка предметов
 }
 
 function Scoreboard({ players, heroesById, itemsById }: ScoreboardProps) {
@@ -44,36 +44,36 @@ function Scoreboard({ players, heroesById, itemsById }: ScoreboardProps) {
           </thead>
           <tbody>
             {players.map((player, index) => {
-              const heroId = getNumber(player, 'hero_id'); // Получает id героя игрока
+              const heroId = getNumber(player, 'hero_id'); // получает id героя игрока
               const hero = heroId === null ? undefined : heroesById.get(heroId); // Находит данные героя
-              const accountId = getNumber(player, 'account_id'); // Получает id аккаунта игрока
+              const accountId = getNumber(player, 'account_id'); // получает id аккаунта игрока
               const playerName = typeof player.personaname === 'string'
                 ? player.personaname
-                : accountId === null ? `Игрок ${index + 1}` : `Игрок ${accountId}`; // Подбирает имя или запасную подпись
-              const itemIds = getPlayerItems(player, itemsById); // Получает предметы, оставшиеся у игрока
+                : accountId === null ? `Игрок ${index + 1}` : `Игрок ${accountId}`; // подбирает имя или запасную подпись
+              const itemIds = getPlayerItems(player, itemsById); // получает предметы оставшиеся у игрока
 
               return (
                 <tr key={`${accountId ?? 'player'}-${index}`}>
                   <td>
                     <div className="match-scoreboard-player">
-                      <HeroIcon hero={hero} /> {/* Показывает иконку героя игрока */}
+                      <HeroIcon hero={hero} />
                       <div>
                         <strong>{playerName}</strong>
                         <span>{hero?.name || (heroId === null ? 'Герой неизвестен' : `Герой ${heroId}`)}</span>
                       </div>
                     </div>
                   </td>
-                  <td className="match-scoreboard-kda"> {/* Отображает убийства, смерти и ассисты. */}
+                  <td className="match-scoreboard-kda"> {/* отображает убийства, смерти и ассисты */}
                     {getNumber(player, 'player_kills', 'kills') ?? 0}
                     {' / '}
                     {getNumber(player, 'player_deaths', 'deaths') ?? 0}
                     {' / '}
                     {getNumber(player, 'player_assists', 'assists') ?? 0}
                   </td>
-                  <td className="match-scoreboard-networth"> {/* Показывает итоговый нетворс. */}
+                  <td className="match-scoreboard-networth"> {/* показывает итоговый нетворс */}
                     {formatMatchNumber(getNumber(player, 'net_worth', 'networth') ?? 0)}
                   </td>
-                  <td> {/* Перечисляет финальные предметы игрока. */}
+                  <td> {/* перечисляет финальные предметы игрока */}
                     {itemIds.length > 0 ? (
                       <div className="match-final-items">
                         {itemIds.map((itemId, itemIndex) => {
