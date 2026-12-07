@@ -35,7 +35,7 @@ function NetWorthSection({ players }: NetWorthSectionProps) {
   const playerSeries = players.map((player, index) => ({
     key: `player-${getPlayerSlot(player, index)}`,
     name: getPlayerName(player, index),
-    color: index % 2 === 0 ? '#b798f5' : '#55c6b0',
+    color: index % 2 === 0 ? 'var(--chart-primary)' : 'var(--chart-secondary)',
     snapshots: getPlayerSnapshots(player),
     player,
   }));
@@ -78,15 +78,15 @@ function NetWorthSection({ players }: NetWorthSectionProps) {
         <ResponsiveContainer width="100%" height={260}>
           {curve.length > 0 ? (
             <LineChart data={curve} margin={{ top: 8, right: 12, bottom: 4, left: 8 }}>
-              <CartesianGrid stroke="#373044" strokeDasharray="3 3" />
-              <XAxis dataKey="label" tick={{ fill: '#a69bb4', fontSize: 10 }} minTickGap={24} />
+              <CartesianGrid stroke="var(--line)" strokeDasharray="3 3" />
+              <XAxis dataKey="label" tick={{ fill: 'var(--muted)', fontSize: 10 }} minTickGap={24} />
               <YAxis
-                tick={{ fill: '#a69bb4', fontSize: 10 }}
+                tick={{ fill: 'var(--muted)', fontSize: 10 }}
                 tickFormatter={(value: number) => `${Math.round(value / 1000)}k`}
               />
               <Tooltip
-                labelStyle={{ color: '#f2edf7' }}
-                contentStyle={{ background: '#1b1726', border: '1px solid #47385e' }}
+                labelStyle={{ color: 'var(--text)' }}
+                contentStyle={{ background: 'var(--panel)', border: '1px solid var(--line)' }}
                 formatter={(value) => formatMatchNumber(Number(value ?? 0))}
               />
               {playerSeries.map((series) => (
@@ -108,19 +108,19 @@ function NetWorthSection({ players }: NetWorthSectionProps) {
               layout="vertical"
               margin={{ top: 8, right: 18, bottom: 4, left: 12 }}
             >
-              <CartesianGrid stroke="#373044" strokeDasharray="3 3" />
-              <XAxis type="number" tick={{ fill: '#a69bb4', fontSize: 10 }} />
+              <CartesianGrid stroke="var(--line)" strokeDasharray="3 3" />
+              <XAxis type="number" tick={{ fill: 'var(--muted)', fontSize: 10 }} />
               <YAxis
                 type="category"
                 dataKey="name"
                 width={100}
-                tick={{ fill: '#d7cce0', fontSize: 10 }}
+                tick={{ fill: 'var(--text-strong)', fontSize: 10 }}
               />
               <Tooltip
-                contentStyle={{ background: '#1b1726', border: '1px solid #47385e' }}
+                contentStyle={{ background: 'var(--panel)', border: '1px solid var(--line)' }}
                 formatter={(value) => formatMatchNumber(Number(value ?? 0))}
               />
-              <Bar dataKey="netWorth" name="Нетворс" fill="#b798f5" />
+              <Bar dataKey="netWorth" name="Нетворс" fill="var(--chart-primary)" />
             </BarChart>
           )}
         </ResponsiveContainer>
