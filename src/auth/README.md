@@ -1,0 +1,1 @@
+npx tsx watch ./server.ts

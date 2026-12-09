@@ -1,7 +1,7 @@
 // src/lib/api.ts
 import axios from 'axios';
 
-const api = axios.create({ baseURL: 'http://localhost:3000' });
+const api = axios.create({ baseURL: 'http://localhost:3001' });
 
 let accessToken: string | null = null;
 let refreshToken: string | null = null;
@@ -35,7 +35,7 @@ api.interceptors.response.use(
         const storedRefresh = refreshToken || localStorage.getItem('refreshToken');
         if (!storedRefresh) throw new Error('Нет refresh-токена');
 
-        const { data } = await axios.post('http://localhost:3000/auth/refresh', {
+        const { data } = await axios.post('http://localhost:3001/auth/refresh', {
           refreshToken: storedRefresh,
         });
         setTokens(data.accessToken, data.refreshToken);

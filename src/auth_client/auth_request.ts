@@ -1,6 +1,6 @@
 import axios, { AxiosError, InternalAxiosRequestConfig } from 'axios';
 
-export const API_URL = 'http://localhost:3000';
+export const API_URL = 'http://localhost:3001';
 
 // Access-токен только в памяти
 let accessToken: string | null = null;

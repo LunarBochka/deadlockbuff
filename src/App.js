@@ -55,7 +55,8 @@ function AppLayout() {
   };
 
   const goHome = () => navigate('/');
-
+  const goAuth = () => navigate('/login')
+  
   return (
     <div className="dashboard-shell" data-theme={theme}>
       <main className="main-content">
@@ -64,6 +65,7 @@ function AppLayout() {
           onHome={goHome}
           isLightTheme={theme === 'light'}
           onToggleTheme={() => setTheme((current) => (current === 'dark' ? 'light' : 'dark'))}
+          onAuth={goAuth}
         />
         <Outlet context={openPlayer} />
       </main>

@@ -1,0 +1,131 @@
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useState } from 'react';
+import { AxiosError } from 'axios';
+import { loginSchema, LoginFormData } from './schema';
+import { useAuth } from './AuthContext';
+
+interface LoginFormProps {
+  onSuccess?: () => void;          // вызывается после успешного входа
+  onSwitchToRegister?: () => void; // ссылка «нет аккаунта?»
+}
+
+export function LoginForm({ onSuccess, onSwitchToRegister }: LoginFormProps) {
+  const { login } = useAuth();
+  const [serverError, setServerError] = useState<string | null>(null);
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm<LoginFormData>({ resolver: zodResolver(loginSchema) });
+
+  const onSubmit = async (data: LoginFormData) => {
+    setServerError(null);
+    try {
+      await login(data.email, data.password);
+      onSuccess?.();
+    } catch (err) {
+      const message =
+        err instanceof AxiosError
+          ? err.response?.data?.error ?? 'Ошибка входа'
+          : 'Ошибка входа';
+      setServerError(message);
+    }
+  };
+
+  return (
+    <form onSubmit={handleSubmit(onSubmit)} noValidate>
+      <div style={{ marginBottom: 12 }}>
+        <label style={labelStyle}>Ваш SteamID</label>
+        <input
+          type="email"
+          autoComplete="email"
+          autoFocus
+          style={inputStyle}
+          {...register('email')}
+        />
+        {errors.email && <span style={errStyle}>{errors.email.message}</span>}
+      </div>
+
+      <div style={{ marginBottom: 12 }}>
+        <label style={labelStyle}>Пароль</label>
+        <input
+          type="password"
+          autoComplete="current-password"
+          style={inputStyle}
+          {...register('password')}
+        />
+        {errors.password && <span style={errStyle}>{errors.password.message}</span>}
+      </div>
+
+      {serverError && (
+        <p style={{ color: '#dc2626', fontSize: 14, marginBottom: 12 }}>
+          {serverError}
+        </p>
+      )}
+
+      <button
+        type="submit"
+        disabled={isSubmitting}
+        style={{
+          width: '100%',
+          padding: '10px 16px',
+          background: '#2563eb',
+          color: '#ffffff',
+          border: 'none',
+          borderRadius: 6,
+          cursor: isSubmitting ? 'wait' : 'pointer',
+          fontSize: 15,
+          fontWeight: 600,
+        }}
+      >
+        {isSubmitting ? 'Вход...' : 'Войти'}
+      </button>
+
+      {onSwitchToRegister && (
+        <p style={{ marginTop: 16, fontSize: 14, textAlign: 'center' }}>
+          Нет аккаунта?{' '}
+          <button
+            type="button"
+            onClick={onSwitchToRegister}
+            style={{
+              background: 'none',
+              border: 'none',
+              color: '#2563eb',
+              cursor: 'pointer',
+              padding: 0,
+              fontSize: 'inherit',
+              textDecoration: 'underline',
+            }}
+          >
+            Зарегистрироваться
+          </button>
+        </p>
+      )}
+    </form>
+  );
+}
+
+const labelStyle: React.CSSProperties = {
+  display: 'block',
+  fontSize: 13,
+  marginBottom: 4,
+  color: '#888080',
+};
+
+const inputStyle: React.CSSProperties = {
+  width: '100%',
+  padding: '8px 12px',
+  border: '1px solid #d1d5db',
+  borderRadius: 6,
+  fontSize: 14,
+  boxSizing: 'border-box',
+};
+
+const errStyle: React.CSSProperties = {
+  color: '#dc2626',
+  fontSize: 12,
+  marginTop: 4,
+  display: 'block',
+};
