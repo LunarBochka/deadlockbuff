@@ -74,7 +74,7 @@ export function RegisterForm({ onSuccess, onSwitchToLogin }: RegisterFormProps) 
       </div>
 
       {serverError && (
-        <p style={{ color: '#dc2626', fontSize: 14, marginBottom: 12 }}>
+        <p style={{ color: 'var(--danger)', fontSize: 14, marginBottom: 12 }}>
           {serverError}
         </p>
       )}
@@ -85,8 +85,8 @@ export function RegisterForm({ onSuccess, onSwitchToLogin }: RegisterFormProps) 
         style={{
           width: '100%',
           padding: '10px 16px',
-          background: '#2563eb',
-          color: '#fff',
+          background: 'var(--accent)',
+          color: 'var(--button-text)',
           border: 'none',
           borderRadius: 6,
           cursor: isSubmitting ? 'wait' : 'pointer',
@@ -106,7 +106,7 @@ export function RegisterForm({ onSuccess, onSwitchToLogin }: RegisterFormProps) 
             style={{
               background: 'none',
               border: 'none',
-              color: '#2563eb',
+              color: 'var(--accent-strong)',
               cursor: 'pointer',
               padding: 0,
               fontSize: 'inherit',
@@ -125,20 +125,22 @@ const labelStyle: React.CSSProperties = {
   display: 'block',
   fontSize: 13,
   marginBottom: 4,
-  color: '#7b828b',
+  color: 'var(--muted)',
 };
 
 const inputStyle: React.CSSProperties = {
   width: '100%',
   padding: '8px 12px',
-  border: '1px solid #d1d5db',
+  border: '1px solid var(--line)',
   borderRadius: 6,
   fontSize: 14,
   boxSizing: 'border-box',
+  background: 'var(--surface-input)',
+  color: 'var(--text)',
 };
 
 const errStyle: React.CSSProperties = {
-  color: '#dc2626',
+  color: 'var(--danger)',
   fontSize: 12,
   marginTop: 4,
   display: 'block',

@@ -10,6 +10,8 @@ interface ModalProps {
 
 export function Modal({ isOpen, onClose, title, children }: ModalProps) {
   const dialogRef = useRef<HTMLDivElement>(null);
+  const pointerStartedOnBackdrop = useRef(false); // Максим вот это реально мэджик
+  const pointerEndedOnBackdrop = useRef(false); // принеси подай иди нахуй не мешай
 
   // ESC для закрытия + блокировка скролла body
   useEffect(() => {
@@ -34,10 +36,39 @@ export function Modal({ isOpen, onClose, title, children }: ModalProps) {
 
   if (!isOpen) return null;
 
+  const portalRoot = document.getElementById('auth-modal-root');
+  if (!portalRoot) {
+    throw new Error('Auth modal portal root was not found');
+  }
+
   return createPortal(
     <div
       role="presentation"
-      onClick={onClose}
+      onPointerDownCapture={(event) => { //обработчик для просмотра случайных нажатий
+        pointerStartedOnBackdrop.current =
+          event.isPrimary !== false &&
+          event.button === 0 &&
+          event.target === event.currentTarget;
+        pointerEndedOnBackdrop.current = false;
+      }}
+      onPointerUpCapture={(event) => {
+        if (pointerStartedOnBackdrop.current && event.isPrimary !== false) {
+          pointerEndedOnBackdrop.current = event.target === event.currentTarget;
+        }
+      }}
+      onPointerCancelCapture={() => {
+        pointerStartedOnBackdrop.current = false;
+        pointerEndedOnBackdrop.current = false;
+      }}
+      onClick={(event) => {
+        const isBackdropClick =
+          event.target === event.currentTarget &&
+          pointerStartedOnBackdrop.current &&
+          pointerEndedOnBackdrop.current;
+        pointerStartedOnBackdrop.current = false;
+        pointerEndedOnBackdrop.current = false;
+        if (isBackdropClick) onClose();
+      }}
       style={{
         position: 'fixed',
         inset: 0,
@@ -55,14 +86,15 @@ export function Modal({ isOpen, onClose, title, children }: ModalProps) {
         aria-modal="true"
         aria-labelledby={title ? 'modal-title' : undefined}
         tabIndex={-1}
-        onClick={(e) => e.stopPropagation()} // клик внутри не закрывает
         style={{
-          background: '#492046',
+          background: 'var(--panel)',
+          color: 'var(--text)',
+          border: '1px solid var(--line)',
           borderRadius: 12,
           padding: 24,
           width: '100%',
           maxWidth: 400,
-          boxShadow: '0 20px 60px rgba(0,0,0,0.3)',
+          boxShadow: '0 20px 60px var(--shadow)',
           position: 'relative',
           outline: 'none',
         }}
@@ -79,7 +111,7 @@ export function Modal({ isOpen, onClose, title, children }: ModalProps) {
             border: 'none',
             fontSize: 20,
             cursor: 'pointer',
-            color: '#6b7280',
+            color: 'var(--muted)',
             lineHeight: 1,
           }}
         >
@@ -95,6 +127,6 @@ export function Modal({ isOpen, onClose, title, children }: ModalProps) {
         {children}
       </div>
     </div>,
-    document.body
+    portalRoot
   );
 }

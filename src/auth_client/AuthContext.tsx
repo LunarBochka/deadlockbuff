@@ -25,9 +25,9 @@ interface AuthContextType {
   logout: () => Promise<void>;
 }
 
-const AuthContext = createContext<AuthContextType | undefined>(undefined);
+const AuthContext = createContext<AuthContextType | undefined>(undefined); //объект контекста
 
-export function AuthProvider({ children }: { children: ReactNode }) {
+export function AuthProvider({ children }: { children: ReactNode }) { // Компонент который передаёт значение контекста своим потомкам
   const [user, setUser] = useState<AuthUser | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -81,16 +81,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     clearTokens();
     setUser(null);
   }, []);
-
+//провайдер передает значения
   return (
-    <AuthContext.Provider value={{ user, isLoading, login, register, logout }}>
+    <AuthContext.Provider value={{ user, isLoading, login, register, logout }}> 
       {children}
     </AuthContext.Provider>
   );
 }
 
-export function useAuth() {
-  const ctx = useContext(AuthContext);
+export function useAuth() { //Максим это тоже мэджик
+  const ctx = useContext(AuthContext); // контекст позволяет читать данные напрямую, минуя протаскиваение пропсов через компоненты
   if (!ctx) throw new Error('useAuth must be used within AuthProvider');
   return ctx;
 }

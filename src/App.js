@@ -69,6 +69,7 @@ function AppLayout() {
         />
         <Outlet context={openPlayer} />
       </main>
+      <div id="auth-modal-root" />
     </div>
   );
 }

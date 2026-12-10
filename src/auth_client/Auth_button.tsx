@@ -4,7 +4,7 @@ import { useAuth } from './AuthContext';
 import { AuthModal } from './auth_modal';
 
 export function AuthButton() {
-  const { user, isLoading, logout } = useAuth();
+  const { user, isLoading, logout } = useAuth(); //вся логика в провайдере; этот хук всего лишь обертка для предсказуемости и выявления ошибок на более ранних стадиях
   const navigate = useNavigate();
   const [isLoggingOut, setIsLoggingOut] = useState(false);
   const [isAuthOpen, setIsAuthOpen] = useState(false);
@@ -20,7 +20,7 @@ export function AuthButton() {
     }
   };
 
-  if (user) {
+  if (user) { //если юзер залогинен
     return (
       <details style={{ position: 'relative' }}>
         <summary style={{ cursor: 'pointer', listStyle: 'none', display: 'flex', alignItems: 'center', gap: 8 }}>
