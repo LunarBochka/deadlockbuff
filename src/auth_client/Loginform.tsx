@@ -35,32 +35,32 @@ export function LoginForm({ onSuccess, onSwitchToRegister }: LoginFormProps) {
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate>
-      <div style={{ marginBottom: 12 }}>
-        <label style={labelStyle}>Ваш SteamID</label>
+    <form className="auth-form" onSubmit={handleSubmit(onSubmit)} noValidate>
+      <div className="auth-form__field">
+        <label className="auth-form__label">Ваш SteamID</label>
         <input
           type="email"
           autoComplete="email"
           autoFocus
-          style={inputStyle}
+          className="auth-form__input"
           {...register('email')}
         />
-        {errors.email && <span style={errStyle}>{errors.email.message}</span>}
+        {errors.email && <span className="auth-form__field-error">{errors.email.message}</span>}
       </div>
 
-      <div style={{ marginBottom: 12 }}>
-        <label style={labelStyle}>Пароль</label>
+      <div className="auth-form__field">
+        <label className="auth-form__label">Пароль</label>
         <input
           type="password"
           autoComplete="current-password"
-          style={inputStyle}
+          className="auth-form__input"
           {...register('password')}
         />
-        {errors.password && <span style={errStyle}>{errors.password.message}</span>}
+        {errors.password && <span className="auth-form__field-error">{errors.password.message}</span>}
       </div>
 
       {serverError && (
-        <p style={{ color: 'var(--danger)', fontSize: 14, marginBottom: 12 }}>
+        <p className="auth-form__server-error">
           {serverError}
         </p>
       )}
@@ -68,36 +68,18 @@ export function LoginForm({ onSuccess, onSwitchToRegister }: LoginFormProps) {
       <button
         type="submit"
         disabled={isSubmitting}
-        style={{
-          width: '100%',
-          padding: '10px 16px',
-          background: 'var(--accent)',
-          color: 'var(--button-text)',
-          border: 'none',
-          borderRadius: 6,
-          cursor: isSubmitting ? 'wait' : 'pointer',
-          fontSize: 15,
-          fontWeight: 600,
-        }}
+        className="auth-form__submit"
       >
         {isSubmitting ? 'Вход...' : 'Войти'}
       </button>
 
       {onSwitchToRegister && (
-        <p style={{ marginTop: 16, fontSize: 14, textAlign: 'center' }}>
+        <p className="auth-form__switch">
           Нет аккаунта?{' '}
           <button
             type="button"
             onClick={onSwitchToRegister}
-            style={{
-              background: 'none',
-              border: 'none',
-              color: 'var(--accent-strong)',
-              cursor: 'pointer',
-              padding: 0,
-              fontSize: 'inherit',
-              textDecoration: 'underline',
-            }}
+            className="auth-form__switch-button"
           >
             Зарегистрироваться
           </button>
@@ -106,28 +88,3 @@ export function LoginForm({ onSuccess, onSwitchToRegister }: LoginFormProps) {
     </form>
   );
 }
-
-const labelStyle: React.CSSProperties = {
-  display: 'block',
-  fontSize: 13,
-  marginBottom: 4,
-  color: 'var(--muted)',
-};
-
-const inputStyle: React.CSSProperties = {
-  width: '100%',
-  padding: '8px 12px',
-  border: '1px solid var(--line)',
-  borderRadius: 6,
-  fontSize: 14,
-  boxSizing: 'border-box',
-  background: 'var(--surface-input)',
-  color: 'var(--text)',
-};
-
-const errStyle: React.CSSProperties = {
-  color: 'var(--danger)',
-  fontSize: 12,
-  marginTop: 4,
-  display: 'block',
-};

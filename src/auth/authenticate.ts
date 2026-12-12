@@ -1,5 +1,6 @@
 import type { Request, Response, NextFunction } from 'express';
 import { verifyAccessToken } from './auth-utils';
+import { ACCESS_COOKIE_NAME } from './auth-config.js';
 
 // Расширяем тип Request, чтобы добавить пользователя
 declare global {
@@ -11,12 +12,12 @@ declare global {
 }
 
 export function authenticate(req: Request, res: Response, next: NextFunction) {
-  const authHeader = req.headers.authorization;
-  if (!authHeader?.startsWith('Bearer ')) {
-    return res.status(401).json({ error: 'Требуется Bearer-токен' });
+  // Access-токен читается только сервером из HttpOnly-cookie.
+  const token = req.cookies?.[ACCESS_COOKIE_NAME];
+  if (!token) {
+    return res.status(401).json({ error: 'Требуется авторизация' });
   }
 
-  const token = authHeader.slice(7);
   try {
     const payload = verifyAccessToken(token);
     req.user = { userId: payload.sub, email: payload.email };

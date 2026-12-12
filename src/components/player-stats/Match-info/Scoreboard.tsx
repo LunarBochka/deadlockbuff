@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import type { HeroAsset } from '../../PlayerStats';
 import HeroIcon from '../HeroIcon';
 import { asRecords, formatMatchNumber, getItemImage, getNumber } from './matchFormatters';
@@ -51,17 +52,28 @@ function Scoreboard({ players, heroesById, itemsById }: ScoreboardProps) {
                 ? player.personaname
                 : accountId === null ? `Игрок ${index + 1}` : `Игрок ${accountId}`; // подбирает имя или запасную подпись
               const itemIds = getPlayerItems(player, itemsById); // получает предметы оставшиеся у игрока
+              const playerNameContent = accountId !== null ? (
+                <Link
+                  className="match-player-profile-link"
+                  to={`/player/${encodeURIComponent(String(accountId))}`}
+                >
+                  {playerName}
+                </Link>
+              ) : playerName;
+              const playerIdentity = (
+                <>
+                  <HeroIcon hero={hero} />
+                  <div>
+                    <strong>{playerNameContent}</strong>
+                    <span>{hero?.name || (heroId === null ? 'Герой неизвестен' : `Герой ${heroId}`)}</span>
+                  </div>
+                </>
+              );
 
               return (
                 <tr key={`${accountId ?? 'player'}-${index}`}>
                   <td>
-                    <div className="match-scoreboard-player">
-                      <HeroIcon hero={hero} />
-                      <div>
-                        <strong>{playerName}</strong>
-                        <span>{hero?.name || (heroId === null ? 'Герой неизвестен' : `Герой ${heroId}`)}</span>
-                      </div>
-                    </div>
+                    <div className="match-scoreboard-player">{playerIdentity}</div>
                   </td>
                   <td className="match-scoreboard-kda"> {/* отображает убийства, смерти и ассисты */}
                     {getNumber(player, 'player_kills', 'kills') ?? 0}

@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import type {
   EnemyStatEntry,
   MateStatEntry,
@@ -43,7 +44,14 @@ function RelationSection({
             return (
               <div className="relation-row" key={entry.id}>
                 {profile?.avatarfull && <img src={profile.avatarfull} alt="" />}
-                <strong>{profile?.personaname || `Игрок ${entry.id}`}</strong>
+                <strong>
+                  <Link
+                    className="relation-player-link"
+                    to={`/player/${encodeURIComponent(String(entry.id))}`}
+                  >
+                    {profile?.personaname || `Игрок ${entry.id}`}
+                  </Link>
+                </strong>
                 <span>
                   {entry.matchesPlayed} игр • {getWinRate(entry.wins, entry.matchesPlayed)}% побед
                 </span>

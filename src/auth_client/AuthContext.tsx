@@ -11,9 +11,7 @@ import {
   apiRegister,
   apiLogout,
   apiMe,
-  setTokens,
-  getRefreshToken,
-  clearTokens,
+  clearLegacyRefreshToken,
   AuthUser,
 } from './auth_request';
 
@@ -34,15 +32,13 @@ export function AuthProvider({ children }: { children: ReactNode }) { // Ком�
   // Восстановление сессии при старте
   useEffect(() => {
     const bootstrap = async () => {
-      if (!getRefreshToken()) {
-        setIsLoading(false);
-        return;
-      }
+      clearLegacyRefreshToken();
       try {
+        // /auth/me запускает refresh через cookie, если access-cookie истекла.
         const { user } = await apiMe();
         setUser(user);
       } catch {
-        clearTokens();
+        setUser(null);
       } finally {
         setIsLoading(false);
       }
@@ -59,26 +55,20 @@ export function AuthProvider({ children }: { children: ReactNode }) { // Ком�
 
   const login = useCallback(async (email: string, password: string) => {
     const data = await apiLogin(email, password);
-    setTokens(data.accessToken, data.refreshToken);
     setUser(data.user);
   }, []);
 
   const register = useCallback(async (email: string, password: string) => {
     const data = await apiRegister(email, password);
-    setTokens(data.accessToken, data.refreshToken);
     setUser(data.user);
   }, []);
 
   const logout = useCallback(async () => {
-    const refreshToken = getRefreshToken();
-    if (refreshToken) {
-      try {
-        await apiLogout(refreshToken);
-      } catch {
-        // даже если сервер недоступен — чистим локально
-      }
+    try {
+      await apiLogout();
+    } catch {
+      // Даже если сервер недоступен, локально завершаем сессию.
     }
-    clearTokens();
     setUser(null);
   }, []);
 //провайдер передает значения

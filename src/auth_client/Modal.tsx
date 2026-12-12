@@ -69,16 +69,7 @@ export function Modal({ isOpen, onClose, title, children }: ModalProps) {
         pointerEndedOnBackdrop.current = false;
         if (isBackdropClick) onClose();
       }}
-      style={{
-        position: 'fixed',
-        inset: 0,
-        background: 'rgba(0, 0, 0, 0.5)',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        zIndex: 1000,
-        padding: 16,
-      }}
+      className="auth-modal-backdrop"
     >
       <div
         ref={dialogRef}
@@ -86,40 +77,19 @@ export function Modal({ isOpen, onClose, title, children }: ModalProps) {
         aria-modal="true"
         aria-labelledby={title ? 'modal-title' : undefined}
         tabIndex={-1}
-        style={{
-          background: 'var(--panel)',
-          color: 'var(--text)',
-          border: '1px solid var(--line)',
-          borderRadius: 12,
-          padding: 24,
-          width: '100%',
-          maxWidth: 400,
-          boxShadow: '0 20px 60px var(--shadow)',
-          position: 'relative',
-          outline: 'none',
-        }}
+        className="auth-modal"
       >
         <button
           type="button"
           onClick={onClose}
           aria-label="Закрыть"
-          style={{
-            position: 'absolute',
-            top: 12,
-            right: 12,
-            background: 'none',
-            border: 'none',
-            fontSize: 20,
-            cursor: 'pointer',
-            color: 'var(--muted)',
-            lineHeight: 1,
-          }}
+          className="auth-modal__close"
         >
           ×
         </button>
 
         {title && (
-          <h2 id="modal-title" style={{ marginTop: 0, marginBottom: 16 }}>
+          <h2 id="modal-title" className="auth-modal__title">
             {title}
           </h2>
         )}

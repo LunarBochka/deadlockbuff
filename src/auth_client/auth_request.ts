@@ -2,50 +2,24 @@ import axios, { AxiosError, InternalAxiosRequestConfig } from 'axios';
 
 export const API_URL = 'http://localhost:3001';
 
-// Access-токен только в памяти
-let accessToken: string | null = null;
-
-const REFRESH_KEY = 'refresh_token';
-
-export function getAccessToken() {
-  return accessToken;
-}
-
-export function setTokens(access: string | null, refresh: string | null) {
-  accessToken = access;
-  if (refresh) {
-    localStorage.setItem(REFRESH_KEY, refresh);
-  } else {
-    localStorage.removeItem(REFRESH_KEY);
+// Удаляет refresh-токен, сохранённый прежней версией приложения в localStorage.
+export function clearLegacyRefreshToken() {
+  try {
+    localStorage.removeItem('refresh_token');
+  } catch (error) {
+    console.error('Не удалось удалить старый refresh-токен из localStorage:', error);
   }
 }
 
-export function getRefreshToken(): string | null {
-  return localStorage.getItem(REFRESH_KEY);
-}
-
-export function clearTokens() {
-  accessToken = null;
-  localStorage.removeItem(REFRESH_KEY);
-}
-
-// Базовый экземпляр без интерсепторов — нужен для вызова /refresh
-const rawApi = axios.create({ baseURL: API_URL });
+// Cookie отправляются браузером автоматически; HttpOnly-токены клиент не читает.
+const rawApi = axios.create({ baseURL: API_URL, withCredentials: true });
 
 // Основной экземпляр с интерсепторами
-export const api = axios.create({ baseURL: API_URL });
-
-// Подставляем access-токен в каждый запрос
-api.interceptors.request.use((config) => {
-  if (accessToken) {
-    config.headers.Authorization = `Bearer ${accessToken}`;
-  }
-  return config;
-});
+export const api = axios.create({ baseURL: API_URL, withCredentials: true });
 
 // Очередь запросов, ожидающих обновления токена
 let isRefreshing = false;
-let pendingQueue: Array<(token: string | null) => void> = [];
+let pendingQueue: Array<(refreshed: boolean) => void> = [];
 
 // Автоматический refresh при 401
 api.interceptors.response.use(
@@ -53,8 +27,8 @@ api.interceptors.response.use(
   async (error: AxiosError) => {
     const original = error.config as InternalAxiosRequestConfig & { _retry?: boolean };
 
-    // Не пытаемся обновлять токен для самих эндпоинтов auth
-    const isAuthEndpoint = original.url?.startsWith('/auth/');
+    // Не запускаем обновление для входа, регистрации, refresh и выхода
+    const isAuthEndpoint = /^\/auth\/(login|register|refresh|logout)(?:$|\?)/.test(original.url ?? '');
     if (error.response?.status !== 401 || original._retry || isAuthEndpoint) {
       return Promise.reject(error);
     }
@@ -64,9 +38,8 @@ api.interceptors.response.use(
     // Если refresh уже идёт — ждём его результата
     if (isRefreshing) {
       return new Promise((resolve, reject) => {
-        pendingQueue.push((token) => {
-          if (!token) return reject(error);
-          original.headers.Authorization = `Bearer ${token}`;
+        pendingQueue.push((refreshed) => {
+          if (!refreshed) return reject(error);
           resolve(api(original));
         });
       });
@@ -74,23 +47,18 @@ api.interceptors.response.use(
 
     isRefreshing = true;
     try {
-      const refreshToken = getRefreshToken();
-      if (!refreshToken) throw new Error('Нет refresh-токена');
+      // Сервер обновляет HttpOnly-cookie, после чего исходный запрос повторяется.
+      await rawApi.post('/auth/refresh');
 
-      const { data } = await rawApi.post('/auth/refresh', { refreshToken });
-      setTokens(data.accessToken, data.refreshToken);
-
-      // Разбуживаем очередь с новым токеном
-      pendingQueue.forEach((cb) => cb(data.accessToken));
+      // Cookie обновлены сервером; повторяем ожидающие запросы
+      pendingQueue.forEach((cb) => cb(true));
       pendingQueue = [];
 
-      original.headers.Authorization = `Bearer ${data.accessToken}`;
       return api(original);
     } catch (refreshError) {
       // Refresh не удался — сессия мертва
-      pendingQueue.forEach((cb) => cb(null));
+      pendingQueue.forEach((cb) => cb(false));
       pendingQueue = [];
-      clearTokens();
       window.dispatchEvent(new CustomEvent('auth:logout'));
       return Promise.reject(refreshError);
     } finally {
@@ -108,8 +76,6 @@ export interface AuthUser {
 }
 
 export interface AuthResponse {
-  accessToken: string;
-  refreshToken: string;
   user: AuthUser;
 }
 
@@ -123,8 +89,8 @@ export async function apiLogin(email: string, password: string): Promise<AuthRes
   return data;
 }
 
-export async function apiLogout(refreshToken: string): Promise<void> {
-  await rawApi.post('/auth/logout', { refreshToken });
+export async function apiLogout(): Promise<void> {
+  await rawApi.post('/auth/logout');
 }
 
 export async function apiMe(): Promise<{ user: AuthUser }> {
