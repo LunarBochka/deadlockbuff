@@ -1,12 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { useAuth } from './AuthContext';
 import { AuthModal } from './auth_modal';
 import './auth.css';
 
 export function AuthButton() {
   const { user, isLoading, logout, updateSteamId } = useAuth(); //вся логика в провайдере; этот хук всего лишь обертка для предсказуемости и выявления ошибок на более ранних стадиях
-  const navigate = useNavigate();
   const userMenuRef = useRef<HTMLDetailsElement>(null);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
   const [isAuthOpen, setIsAuthOpen] = useState(false);
@@ -90,12 +89,21 @@ export function AuthButton() {
               {isSavingSteamId ? 'Сохранение...' : 'Сохранить'}
             </button>
           </form>
-          <button
-            onClick={() => { navigate('/profile'); }}
-            className="auth-user-menu__item"
-          >
-            Мой профиль
-          </button>
+          {user.steamId ? (
+            <Link
+              className="auth-user-menu__item"
+              to={`/player/${encodeURIComponent(user.steamId)}`}
+              onClick={() => {
+                if (userMenuRef.current) userMenuRef.current.open = false;
+              }}
+            >
+              Мой профиль
+            </Link>
+          ) : (
+            <span className="auth-user-menu__item auth-user-menu__item--disabled">
+              Мой профиль — сохраните Steam ID
+            </span>
+          )}
           <button
             onClick={handleLogout}
             disabled={isLoggingOut}

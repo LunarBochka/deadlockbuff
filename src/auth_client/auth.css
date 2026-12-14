@@ -37,6 +37,7 @@
   font: inherit;
   font-size: 14px;
   text-align: left;
+  text-decoration: none;
 }
 
 .auth-user-menu__item:hover,
@@ -47,6 +48,11 @@
 
 .auth-user-menu__item--logout {
   color: var(--danger);
+}
+
+.auth-user-menu__item--disabled {
+  color: var(--muted);
+  cursor: default;
 }
 
 .auth-steam-id-form {
