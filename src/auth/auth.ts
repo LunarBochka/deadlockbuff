@@ -15,6 +15,7 @@ const router = Router();
 const registerSchema = z.object({
   email: z.string().email(),
   password: z.string().min(8, 'Пароль должен содержать минимум 8 символов'),
+  steamId: z.string().regex(/^\d{4,20}$/, 'Steam ID должен содержать только цифры'),
 });
 
 const loginSchema = z.object({
@@ -22,11 +23,15 @@ const loginSchema = z.object({
   password: z.string().min(1),
 });
 
+const steamIdSchema = z.object({
+  steamId: z.string().regex(/^\d{4,20}$/, 'Steam ID должен содержать только цифры'),
+});
+
 // POST /auth/register
 router.post('/register', requireTrustedOrigin, async (req, res, next) => {
   try {
     const data = registerSchema.parse(req.body);
-    const result = await authService.register(data.email, data.password);
+    const result = await authService.register(data.email, data.password, data.steamId);
     // Токены уходят в HttpOnly-cookie, а не в JSON, доступный JavaScript.
     setAuthCookies(res, result.accessToken, result.refreshToken);
     res.status(201).json({ user: result.user });
@@ -84,8 +89,29 @@ router.post('/logout', requireTrustedOrigin, async (req, res, next) => {
 });
 
 // GET /auth/me — защищённый маршрут
-router.get('/me', authenticate, (req, res) => {
-  res.json({ user: req.user });
+router.get('/me', authenticate, async (req, res, next) => {
+  try {
+    const userId = req.user?.userId;
+    if (!userId) throw new authService.AuthError(401, 'Требуется авторизация');
+    res.json({ user: await authService.getUserById(userId) });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// PUT /auth/steam-id — сохраняет Steam ID пользователя
+router.put('/steam-id', authenticate, requireTrustedOrigin, async (req, res, next) => {
+  try {
+    const { steamId } = steamIdSchema.parse(req.body);
+    const userId = req.user?.userId;
+    if (!userId) {
+      throw new authService.AuthError(401, 'Требуется авторизация');
+    }
+    const user = await authService.updateSteamId(userId, steamId);
+    res.json({ user });
+  } catch (err) {
+    next(err);
+  }
 });
 
 export { router as authRouter };

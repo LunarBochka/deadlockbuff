@@ -24,17 +24,17 @@ export class AuthError extends Error {
 }
 
 // ---------- РЕГИСТРАЦИЯ ----------
-export async function register(email: string, password: string) {
+export async function register(email: string, password: string, steamId: string) {
   const existing = await prisma.user.findUnique({ where: { email } });
   if (existing) {
     throw new AuthError(409, 'Пользователь с таким email уже существует');
   }
 
   const passwordHash = await hashPassword(password);
-  const user = await prisma.user.create({ data: { email, passwordHash } });
+  const user = await prisma.user.create({ data: { email, passwordHash, steamId } });
 
   const { accessToken, refreshToken } = await createSession(user.id, user.email);
-  return { accessToken, refreshToken, user: { id: user.id, email: user.email } };
+  return { accessToken, refreshToken, user: { id: user.id, email: user.email, steamId: user.steamId } };
 }
 
 // ---------- ВХОД ----------
@@ -46,7 +46,22 @@ export async function login(email: string, password: string) {
   }
 
   const { accessToken, refreshToken } = await createSession(user.id, user.email);
-  return { accessToken, refreshToken, user: { id: user.id, email: user.email } };
+  return { accessToken, refreshToken, user: { id: user.id, email: user.email, steamId: user.steamId } };
+}
+
+// Обновляет привязанный Steam ID авторизованного пользователя
+export async function updateSteamId(userId: string, steamId: string) {
+  const user = await prisma.user.update({
+    where: { id: userId },
+    data: { steamId },
+  });
+  return { id: user.id, email: user.email, steamId: user.steamId };
+}
+
+export async function getUserById(userId: string) {
+  const user = await prisma.user.findUnique({ where: { id: userId } });
+  if (!user) throw new AuthError(404, 'Пользователь не найден');
+  return { id: user.id, email: user.email, steamId: user.steamId };
 }
 
 // ---------- ОБНОВЛЕНИЕ ТОКЕНОВ (ротация) ----------

@@ -24,7 +24,7 @@ export function RegisterForm({ onSuccess, onSwitchToLogin }: RegisterFormProps) 
   const onSubmit = async (data: RegisterFormData) => {
     setServerError(null);
     try {
-      await authRegister(data.email, data.password);
+      await authRegister(data.email, data.password, data.steamId);
       onSuccess?.();
     } catch (err) {
       const message =
@@ -38,7 +38,7 @@ export function RegisterForm({ onSuccess, onSwitchToLogin }: RegisterFormProps) 
   return (
     <form className="auth-form" onSubmit={handleSubmit(onSubmit)} noValidate>
       <div className="auth-form__field">
-        <label className="auth-form__label">Ваш SteamID</label>
+        <label className="auth-form__label">Почта</label>
         <input
           type="email"
           autoComplete="email"
@@ -47,6 +47,19 @@ export function RegisterForm({ onSuccess, onSwitchToLogin }: RegisterFormProps) 
           {...register('email')}
         />
         {errors.email && <span className="auth-form__field-error">{errors.email.message}</span>}
+      </div>
+
+      <div className="auth-form__field">
+        <label className="auth-form__label">Steam ID</label>
+        <input
+          type="text"
+          inputMode="numeric"
+          autoComplete="off"
+          placeholder="Например: 1170349783"
+          className="auth-form__input"
+          {...register('steamId')}
+        />
+        {errors.steamId && <span className="auth-form__field-error">{errors.steamId.message}</span>}
       </div>
 
       <div className="auth-form__field">

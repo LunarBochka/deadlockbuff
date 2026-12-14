@@ -5,11 +5,18 @@ import { AuthModal } from './auth_modal';
 import './auth.css';
 
 export function AuthButton() {
-  const { user, isLoading, logout } = useAuth(); //вся логика в провайдере; этот хук всего лишь обертка для предсказуемости и выявления ошибок на более ранних стадиях
+  const { user, isLoading, logout, updateSteamId } = useAuth(); //вся логика в провайдере; этот хук всего лишь обертка для предсказуемости и выявления ошибок на более ранних стадиях
   const navigate = useNavigate();
   const userMenuRef = useRef<HTMLDetailsElement>(null);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
   const [isAuthOpen, setIsAuthOpen] = useState(false);
+  const [steamId, setSteamId] = useState(user?.steamId ?? '');
+  const [steamIdError, setSteamIdError] = useState<string | null>(null);
+  const [isSavingSteamId, setIsSavingSteamId] = useState(false);
+
+  useEffect(() => {
+    setSteamId(user?.steamId ?? '');
+  }, [user?.steamId]);
 
   useEffect(() => {   //Проверка на нажатия мыши в выпадающем списке логина
     if (!user) return;
@@ -36,6 +43,24 @@ export function AuthButton() {
     }
   };
 
+  const handleSteamIdSave = async (event: React.FormEvent) => {
+    event.preventDefault();
+    if (!/^\d{4,20}$/.test(steamId)) {
+      setSteamIdError('Steam ID должен содержать только цифры');
+      return;
+    }
+
+    setSteamIdError(null);
+    setIsSavingSteamId(true);
+    try {
+      await updateSteamId(steamId);
+    } catch {
+      setSteamIdError('Не удалось сохранить Steam ID');
+    } finally {
+      setIsSavingSteamId(false);
+    }
+  };
+
   if (user) { //если юзер залогинен
     return (
       <details ref={userMenuRef} className="auth-user-menu">
@@ -43,6 +68,28 @@ export function AuthButton() {
           <span>{user.email}</span>
         </summary>
         <div className="auth-user-menu__dropdown">
+          <form className="auth-steam-id-form" onSubmit={handleSteamIdSave}>
+            <label className="auth-steam-id-form__label" htmlFor="auth-steam-id">
+              Steam ID
+            </label>
+            <input
+              id="auth-steam-id"
+              className="auth-steam-id-form__input"
+              type="text"
+              inputMode="numeric"
+              value={steamId}
+              onChange={(event) => setSteamId(event.target.value)}
+              placeholder="1170349783"
+            />
+            {steamIdError && <span className="auth-steam-id-form__error">{steamIdError}</span>}
+            <button
+              className="auth-steam-id-form__save"
+              type="submit"
+              disabled={isSavingSteamId}
+            >
+              {isSavingSteamId ? 'Сохранение...' : 'Сохранить'}
+            </button>
+          </form>
           <button
             onClick={() => { navigate('/profile'); }}
             className="auth-user-menu__item"

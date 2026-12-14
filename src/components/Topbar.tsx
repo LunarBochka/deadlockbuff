@@ -3,7 +3,7 @@ import useTopbarmicroprofiles from './Topbar_magic';
 import TopbarPlayerLink from './Topbar_card';
 import Search from './Search';
 import { AuthButton } from '../auth_client/Auth_button';
-import { AuthProvider } from '../auth_client/AuthContext';
+import { useAuth } from '../auth_client/AuthContext';
 //жопа
 type TopbarProps = {
   onSearch: (query: string) => void;
@@ -13,7 +13,8 @@ type TopbarProps = {
 };
 
 function Topbar({ onSearch, onHome, isLightTheme, onToggleTheme }: TopbarProps) {
-  const { bratva, loading, error, ids: IDs } = useTopbarmicroprofiles();
+  const { user } = useAuth();
+  const { bratva, loading, error, ids: IDs } = useTopbarmicroprofiles(user?.steamId);
 
   return (
     <header className="topbar" aria-label="Верхняя панель">
@@ -46,9 +47,7 @@ function Topbar({ onSearch, onHome, isLightTheme, onToggleTheme }: TopbarProps) 
               onSearch={onSearch}
             />
             ))}
-            <AuthProvider>
             <AuthButton/>
-            </AuthProvider>
         </div>
       )}
       <Search

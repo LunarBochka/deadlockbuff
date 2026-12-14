@@ -37,7 +37,7 @@ export function LoginForm({ onSuccess, onSwitchToRegister }: LoginFormProps) {
   return (
     <form className="auth-form" onSubmit={handleSubmit(onSubmit)} noValidate>
       <div className="auth-form__field">
-        <label className="auth-form__label">Ваш SteamID</label>
+        <label className="auth-form__label">Ваша почта</label>
         <input
           type="email"
           autoComplete="email"

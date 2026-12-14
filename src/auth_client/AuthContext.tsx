@@ -11,6 +11,7 @@ import {
   apiRegister,
   apiLogout,
   apiMe,
+  apiUpdateSteamId,
   clearLegacyRefreshToken,
   AuthUser,
 } from './auth_request';
@@ -19,7 +20,8 @@ interface AuthContextType {
   user: AuthUser | null;
   isLoading: boolean;
   login: (email: string, password: string) => Promise<void>;
-  register: (email: string, password: string) => Promise<void>;
+  register: (email: string, password: string, steamId: string) => Promise<void>;
+  updateSteamId: (steamId: string) => Promise<void>;
   logout: () => Promise<void>;
 }
 
@@ -58,9 +60,14 @@ export function AuthProvider({ children }: { children: ReactNode }) { // Ком�
     setUser(data.user);
   }, []);
 
-  const register = useCallback(async (email: string, password: string) => {
-    const data = await apiRegister(email, password);
+  const register = useCallback(async (email: string, password: string, steamId: string) => {
+    const data = await apiRegister(email, password, steamId);
     setUser(data.user);
+  }, []);
+
+  const updateSteamId = useCallback(async (steamId: string) => {
+    const { user } = await apiUpdateSteamId(steamId);
+    setUser(user);
   }, []);
 
   const logout = useCallback(async () => {
@@ -73,7 +80,7 @@ export function AuthProvider({ children }: { children: ReactNode }) { // Ком�
   }, []);
 //провайдер передает значения
   return (
-    <AuthContext.Provider value={{ user, isLoading, login, register, logout }}> 
+    <AuthContext.Provider value={{ user, isLoading, login, register, updateSteamId, logout }}>
       {children}
     </AuthContext.Provider>
   );

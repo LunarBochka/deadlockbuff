@@ -13,6 +13,7 @@ import Topbar from './components/Topbar';
 import HomePage from './components/HomePage';
 import PlayerPage from './components/PlayerPage';
 import MatchPage from './components/player-stats/Match-info/MatchPage';
+import { AuthProvider } from './auth_client/AuthContext';
 
 function HomeRoute() {
   const openPlayer = useOutletContext();
@@ -60,13 +61,15 @@ function AppLayout() {
   return (
     <div className="dashboard-shell" data-theme={theme}>
       <main className="main-content">
-        <Topbar
-          onSearch={openPlayer}
-          onHome={goHome}
-          isLightTheme={theme === 'light'}
-          onToggleTheme={() => setTheme((current) => (current === 'dark' ? 'light' : 'dark'))}
-          onAuth={goAuth}
-        />
+        <AuthProvider>
+          <Topbar
+            onSearch={openPlayer}
+            onHome={goHome}
+            isLightTheme={theme === 'light'}
+            onToggleTheme={() => setTheme((current) => (current === 'dark' ? 'light' : 'dark'))}
+            onAuth={goAuth}
+          />
+        </AuthProvider>
         <Outlet context={openPlayer} />
       </main>
       <div id="auth-modal-root" />

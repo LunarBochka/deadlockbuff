@@ -73,14 +73,15 @@ export interface AuthUser {
   id?: string;
   userId?: string;
   email: string;
+  steamId?: string | null;
 }
 
 export interface AuthResponse {
   user: AuthUser;
 }
 
-export async function apiRegister(email: string, password: string): Promise<AuthResponse> {
-  const { data } = await rawApi.post<AuthResponse>('/auth/register', { email, password });
+export async function apiRegister(email: string, password: string, steamId: string): Promise<AuthResponse> {
+  const { data } = await rawApi.post<AuthResponse>('/auth/register', { email, password, steamId });
   return data;
 }
 
@@ -95,5 +96,10 @@ export async function apiLogout(): Promise<void> {
 
 export async function apiMe(): Promise<{ user: AuthUser }> {
   const { data } = await api.get<{ user: AuthUser }>('/auth/me');
+  return data;
+}
+
+export async function apiUpdateSteamId(steamId: string): Promise<{ user: AuthUser }> {
+  const { data } = await api.put<{ user: AuthUser }>('/auth/steam-id', { steamId });
   return data;
 }

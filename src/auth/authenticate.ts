@@ -6,7 +6,7 @@ import { ACCESS_COOKIE_NAME } from './auth-config.js';
 declare global {
   namespace Express {
     interface Request {
-      user?: { userId: string; email: string };
+      user?: { userId: string; email: string; steamId?: string | null };
     }
   }
 }

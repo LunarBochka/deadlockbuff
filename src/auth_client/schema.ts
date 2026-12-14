@@ -3,6 +3,7 @@ import { z } from 'zod';
 export const registerSchema = z
   .object({
     email: z.string().email('Некорректный email'),
+    steamId: z.string().regex(/^\d{4,20}$/, 'Steam ID должен содержать только цифры'),
     password: z.string().min(8, 'Минимум 8 символов'),
     confirmPassword: z.string(),
   })
