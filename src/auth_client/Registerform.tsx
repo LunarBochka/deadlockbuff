@@ -5,28 +5,34 @@ import { AxiosError } from 'axios';
 import { registerSchema, RegisterFormData } from './schema';
 import { useAuth } from './AuthContext';
 
-// 👇 Именно этого интерфейса не хватало — из-за него TS2322
+// Колбэки связывают результат регистрации с родительским окном авторизации.
 interface RegisterFormProps {
   onSuccess?: () => void;
   onSwitchToLogin?: () => void;
 }
 
 export function RegisterForm({ onSuccess, onSwitchToLogin }: RegisterFormProps) {
+  // Переименовываем метод контекста, чтобы отличать его от register для полей формы.
   const { register: authRegister } = useAuth();
+  // Хранит ошибку API, которая отображается отдельно от ошибок проверки полей.
   const [serverError, setServerError] = useState<string | null>(null);
 
+  // Связывает поля с React Hook Form и проверяет их общей схемой Zod.
   const {
-    register,
-    handleSubmit,
-    formState: { errors, isSubmitting },
+    register, // Подключает input-поля к состоянию формы.
+    handleSubmit, // Проверяет данные перед вызовом onSubmit.
+    formState: { errors, isSubmitting }, // Ошибки полей и состояние отправки.
   } = useForm<RegisterFormData>({ resolver: zodResolver(registerSchema) });
 
+  // Получает уже проверенные данные формы и передаёт их в контекст авторизации.
   const onSubmit = async (data: RegisterFormData) => {
     setServerError(null);
     try {
       await authRegister(data.email, data.password, data.steamId);
+      // Сообщает родителю об успехе, например, чтобы закрыть окно регистрации.
       onSuccess?.();
     } catch (err) {
+      // Показывает текст сервера, если он доступен, иначе использует общий текст ошибки.
       const message =
         err instanceof AxiosError
           ? err.response?.data?.error ?? 'Ошибка регистрации'

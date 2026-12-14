@@ -31,7 +31,7 @@ export function AuthProvider({ children }: { children: ReactNode }) { // Ком�
   const [user, setUser] = useState<AuthUser | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
-  // Восстановление сессии при старте
+  // Восстанавливает сессию при запуске.
   useEffect(() => {
     const bootstrap = async () => {
       clearLegacyRefreshToken();
@@ -48,7 +48,7 @@ export function AuthProvider({ children }: { children: ReactNode }) { // Ком�
     void bootstrap();
   }, []);
 
-  // Реакция на принудительный логаут из интерсептора
+  // Обрабатывает принудительный выход.
   useEffect(() => {
     const handler = () => setUser(null);
     window.addEventListener('auth:logout', handler);
