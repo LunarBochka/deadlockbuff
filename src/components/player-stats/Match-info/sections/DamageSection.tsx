@@ -81,11 +81,11 @@ function DamageSection({ players, metadata }: DamageSectionProps) {
               <CartesianGrid stroke="var(--line)" strokeDasharray="3 3" />
               <XAxis
                 dataKey="name"
-                tick={{ fill: 'var(--text-strong)', fontSize: 9 }}
+                tick={{ fill: 'var(--text-strong)', fontSize: 11 }}
                 interval={0}
                 angle={-20}
                 textAnchor="end"
-                height={58}
+                height={64}
               />
               <YAxis tick={{ fill: 'var(--muted)', fontSize: 10 }} />
               <Tooltip
