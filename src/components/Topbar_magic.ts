@@ -4,6 +4,7 @@ import useAPIprofile from './API_request';
 const IDs: string[] = ["1170349783", "1794460896", "78273817"];
 
 function useTopbarmicroprofiles() {
+    // В верхней панели показываются только три стандартных профиля.
     const accountId = IDs.join(',');
     const { players, loading, error } = useAPIprofile(accountId);
     const player = toTopbars(players);

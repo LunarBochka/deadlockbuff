@@ -89,6 +89,7 @@ export function AuthButton() {
               {isSavingSteamId ? 'Сохранение...' : 'Сохранить'}
             </button>
           </form>
+          {/* Открывает внутреннюю страницу статистики по Steam ID из аккаунта. */}
           {user.steamId ? (
             <Link
               className="auth-user-menu__item"
@@ -100,6 +101,7 @@ export function AuthButton() {
               Мой профиль
             </Link>
           ) : (
+            // Если Steam ID ещё не привязан, страницу статистики открыть не из чего.
             <span className="auth-user-menu__item auth-user-menu__item--disabled">
               Мой профиль — сохраните Steam ID
             </span>

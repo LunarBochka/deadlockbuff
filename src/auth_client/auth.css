@@ -51,6 +51,7 @@
 }
 
 .auth-user-menu__item--disabled {
+  /* Показывает неактивное состояние, если Steam ID не привязан. */
   color: var(--muted);
   cursor: default;
 }
