@@ -75,13 +75,13 @@ function NetWorthSection({ players }: NetWorthSectionProps) {
         </span>
       </div>
       <div className="match-chart">
-        <ResponsiveContainer width="100%" height={260}>
+        <ResponsiveContainer width="100%" height={320}>
           {curve.length > 0 ? (
             <LineChart data={curve} margin={{ top: 8, right: 12, bottom: 4, left: 8 }}>
               <CartesianGrid stroke="var(--line)" strokeDasharray="3 3" />
-              <XAxis dataKey="label" tick={{ fill: 'var(--muted)', fontSize: 10 }} minTickGap={24} />
+              <XAxis dataKey="label" tick={{ fill: 'var(--muted)', fontSize: 11 }} minTickGap={24} />
               <YAxis
-                tick={{ fill: 'var(--muted)', fontSize: 10 }}
+                tick={{ fill: 'var(--muted)', fontSize: 11 }}
                 tickFormatter={(value: number) => `${Math.round(value / 1000)}k`}
               />
               <Tooltip
@@ -109,12 +109,12 @@ function NetWorthSection({ players }: NetWorthSectionProps) {
               margin={{ top: 8, right: 18, bottom: 4, left: 12 }}
             >
               <CartesianGrid stroke="var(--line)" strokeDasharray="3 3" />
-              <XAxis type="number" tick={{ fill: 'var(--muted)', fontSize: 10 }} />
+              <XAxis type="number" tick={{ fill: 'var(--muted)', fontSize: 11 }} />
               <YAxis
                 type="category"
                 dataKey="name"
-                width={100}
-                tick={{ fill: 'var(--text-strong)', fontSize: 10 }}
+                width={120}
+                tick={{ fill: 'var(--text-strong)', fontSize: 11 }}
               />
               <Tooltip
                 contentStyle={{ background: 'var(--panel)', border: '1px solid var(--line)' }}
