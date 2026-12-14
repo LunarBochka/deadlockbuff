@@ -78,3 +78,29 @@ npm install
 | `player-stats/Match-info/sections/ItemTimeline.tsx` | История предметов игроков |
 | `player-stats/Match-info/sections/NetWorthSection.tsx` | График ценности игроков |
 | `player-stats/Match-info/sections/ObjectivesSection.tsx` | Цели и объекты матча |
+
+## ER-диаграмма базы данных
+
+```mermaid
+erDiagram
+    User ||--o{ Session : owns
+
+    User {
+        String id PK
+        String email UK
+        String passwordHash
+        String steamId
+        DateTime createdAt
+    }
+
+    Session {
+        String id PK
+        String userId FK
+        String refreshTokenHash
+        String familyId
+        DateTime expiresAt
+        DateTime revokedAt
+    }
+```
+
+`steamId` и `revokedAt` — необязательные поля. В `Session` индексированы `userId` и `familyId`.
