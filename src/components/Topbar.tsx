@@ -2,7 +2,7 @@ import './Topbar.css';
 import useTopbarmicroprofiles from './Topbar_magic';
 import TopbarPlayerLink from './Topbar_card';
 import Search from './Search';
-
+import { AuthButton } from '../auth_client/Auth_button';
 //жопа
 type TopbarProps = {
   onSearch: (query: string) => void;
@@ -44,10 +44,15 @@ function Topbar({ onSearch, onHome, isLightTheme, onToggleTheme }: TopbarProps) 
               accountId={IDs[i]}
               onSearch={onSearch}
             />
-          ))}
+            ))}
+            <AuthButton/>
         </div>
       )}
-      <button
+      <Search
+        onSearch={onSearch}
+        placeholder="ID или ник игрока"
+      />
+            <button
         className="theme-toggle"
         type="button"
         aria-label={isLightTheme ? 'Включить тёмную тему' : 'Включить светлую тему'}
@@ -57,11 +62,8 @@ function Topbar({ onSearch, onHome, isLightTheme, onToggleTheme }: TopbarProps) 
       >
         <span aria-hidden="true">{isLightTheme ? '☾' : '☀'}</span>
       </button>
-      <Search
-        onSearch={onSearch}
-        placeholder="ID или ник игрока"
-      />
     </header>
+    
   );
 }
 

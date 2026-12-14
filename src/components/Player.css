@@ -492,6 +492,18 @@
   border-radius: 4px;
 }
 
+.relation-player-link {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.relation-player-link:hover,
+.relation-player-link:focus-visible {
+  color: var(--accent-strong);
+  text-decoration: underline;
+  outline-color: var(--accent);
+}
+
 .relation-row img {
   grid-row: 1 / 3;
 }

@@ -95,6 +95,14 @@
   overflow: hidden;
 }
 
+.topbar-player-link__label {
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  color: inherit;
+}
+
 .topbar-player-link:hover,
 .topbar-player-link:focus-visible {
   border-color: var(--accent);

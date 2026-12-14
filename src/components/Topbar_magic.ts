@@ -12,8 +12,13 @@ function useTopbarmicroprofiles() {
     player.map((p) => [String(p.account_id), p])
     );
     
-  const bratva = IDs.map((id) => byId.get(String(id)) ?? null)  
-    return {bratva, loading, error, ids: IDs}
+  const bratva = IDs.map((id) => byId.get(String(id)) ?? null)
+    return {
+      bratva,
+      loading,
+      error,
+      ids: IDs,
+    }
 }
 
 export default useTopbarmicroprofiles;
