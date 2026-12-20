@@ -234,14 +234,21 @@
 
 @media (max-width: 700px) {
   .topbar {
-    flex-wrap: wrap;
-    justify-content: space-between;
-    min-height: 93px;
-    gap: 15px;
-    padding: 16px;
+    position: relative;
+    z-index: 50;
+    display: grid;
+    grid-template-columns: 55px minmax(0, 1fr) 42px;
+    grid-template-areas:
+      "home players theme"
+      "search search search";
+    align-items: center;
+    min-height: 122px;
+    gap: 8px 10px;
+    padding: 12px 12px 14px;
   }
 
   .topbar-home-logo {
+    grid-area: home;
     width: 55px;
     height: 55px;
     flex-basis: 55px;
@@ -249,8 +256,9 @@
   }
 
   .topbar-players {
+    grid-area: players;
     flex: 1;
-    justify-content: center;
+    justify-content: flex-end;
     gap: 6px;
   }
 
@@ -265,14 +273,16 @@
   }
 
   .player-search {
+    grid-area: search;
     width: 100%;
-    flex: 1 0 100%;
+    min-width: 0;
     height: 55px;
     gap: 9px;
     padding: 0 12px;
   }
 
   .theme-toggle {
+    grid-area: theme;
     width: 42px;
     height: 42px;
     flex-basis: 42px;
@@ -284,6 +294,21 @@
 
   .player-search-icon {
     font-size: 25px;
+  }
+
+  .topbar-player-link--skeleton {
+    display: none;
+  }
+
+  .topbar-error {
+    max-width: 90px;
+    overflow: hidden;
+    font-size: 11px;
+    text-overflow: ellipsis;
+  }
+
+  .player-search-results {
+    z-index: 100;
   }
 }
 
@@ -311,7 +336,7 @@
   height: 52px;
   border-radius: 50%;
   object-fit: cover;
-  border: 1px solid var(--line);
+  border: 0;
   flex: 0 0 auto;
 }
 
@@ -338,15 +363,87 @@
   }
 
   .topbar-players {
-    gap: 4px;
+    gap: 6px;
   }
 
   .topbar-player-link {
-    padding: 2px;
+    width: 55px;
+    min-width: 55px;
+    height: 55px;
+    flex: 0 0 55px;
+    justify-content: center;
+    padding: 4px;
+    border-radius: 50%;
+    background: var(--surface-raised);
+    box-shadow: none;
+  }
+
+  .topbar-player-avatar {
+    width: 45px;
+    height: 45px;
+    border: 0;
+    box-shadow: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .topbar {
+    grid-template-columns: 48px minmax(0, 1fr) 42px;
+    min-height: 116px;
+    gap: 6px 8px;
+    padding: 10px 10px 12px;
+  }
+
+  .topbar-home-logo {
+    width: 48px;
+    height: 48px;
+    flex-basis: 48px;
+  }
+
+  .topbar-players {
+    min-width: 0;
+    max-width: 100%;
+    justify-content: flex-end;
+    overflow: hidden;
+  }
+
+  .topbar-link-placeholder {
+    width: 48px;
+    max-width: 48px;
+    flex: 0 0 48px;
+  }
+
+  .topbar-players {
+    gap: 5px;
+  }
+
+  .topbar-player-link {
+    width: 48px;
+    min-width: 48px;
+    height: 48px;
+    flex-basis: 48px;
+    padding: 3px;
   }
 
   .topbar-player-avatar {
     width: 40px;
     height: 40px;
+  }
+
+  .topbar-player-name {
+    display: none;
+  }
+
+  .topbar-player-id {
+    display: none;
+  }
+
+  .theme-toggle {
+    width: 42px;
+    height: 42px;
+  }
+
+  .player-search-results {
+    max-height: 55vh;
   }
 }

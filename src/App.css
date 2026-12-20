@@ -200,6 +200,8 @@
   }
 
   .home-content {
+    min-height: calc(100svh - 109px);
+    justify-content: center;
     padding: 24px 16px;
   }
 
@@ -225,5 +227,44 @@
 
   .card {
     align-items: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .home-content {
+    gap: 24px;
+  }
+
+  .home-brand {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .home-brand-mark {
+    width: 52px;
+    height: 52px;
+    flex: 0 0 52px;
+    font-size: 40px;
+  }
+
+  .home-brand-name {
+    max-width: 210px;
+    overflow-wrap: anywhere;
+  }
+
+  .player-page {
+    gap: 14px;
+    padding: 16px 10px 24px;
+  }
+
+  .card {
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .card .avatar {
+    width: 72px;
+    height: 72px;
   }
 }

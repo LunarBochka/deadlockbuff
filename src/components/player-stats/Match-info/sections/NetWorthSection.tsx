@@ -77,9 +77,9 @@ function NetWorthSection({ players }: NetWorthSectionProps) {
       <div className="match-chart">
         <ResponsiveContainer width="100%" height={260}>
           {curve.length > 0 ? (
-            <LineChart data={curve} margin={{ top: 8, right: 12, bottom: 4, left: 8 }}>
+            <LineChart data={curve} margin={{ top: 8, right: 6, bottom: 4, left: 0 }}>
               <CartesianGrid stroke="var(--line)" strokeDasharray="3 3" />
-              <XAxis dataKey="label" tick={{ fill: 'var(--muted)', fontSize: 10 }} minTickGap={24} />
+              <XAxis dataKey="label" tick={{ fill: 'var(--muted)', fontSize: 9 }} minTickGap={36} />
               <YAxis
                 tick={{ fill: 'var(--muted)', fontSize: 10 }}
                 tickFormatter={(value: number) => `${Math.round(value / 1000)}k`}

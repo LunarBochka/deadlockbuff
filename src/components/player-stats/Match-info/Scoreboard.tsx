@@ -54,7 +54,7 @@ function Scoreboard({ players, heroesById, itemsById }: ScoreboardProps) {
 
               return (
                 <tr key={`${accountId ?? 'player'}-${index}`}>
-                  <td>
+                  <td className="match-scoreboard-player-cell" data-label="Игрок">
                     <div className="match-scoreboard-player">
                       <HeroIcon hero={hero} />
                       <div>
@@ -63,17 +63,17 @@ function Scoreboard({ players, heroesById, itemsById }: ScoreboardProps) {
                       </div>
                     </div>
                   </td>
-                  <td className="match-scoreboard-kda"> {/* отображает убийства, смерти и ассисты */}
+                  <td className="match-scoreboard-kda" data-label="K / D / A"> {/* отображает убийства, смерти и ассисты */}
                     {getNumber(player, 'player_kills', 'kills') ?? 0}
                     {' / '}
                     {getNumber(player, 'player_deaths', 'deaths') ?? 0}
                     {' / '}
                     {getNumber(player, 'player_assists', 'assists') ?? 0}
                   </td>
-                  <td className="match-scoreboard-networth"> {/* показывает итоговый нетворс */}
+                  <td className="match-scoreboard-networth" data-label="Нетворс"> {/* показывает итоговый нетворс */}
                     {formatMatchNumber(getNumber(player, 'net_worth', 'networth') ?? 0)}
                   </td>
-                  <td> {/* перечисляет финальные предметы игрока */}
+                  <td className="match-scoreboard-items" data-label="Предметы"> {/* перечисляет финальные предметы игрока */}
                     {itemIds.length > 0 ? (
                       <div className="match-final-items">
                         {itemIds.map((itemId, itemIndex) => {

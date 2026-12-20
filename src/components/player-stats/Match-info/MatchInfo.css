@@ -390,7 +390,26 @@
 
 @media (max-width: 700px) {
   .match-info-panel {
-    padding: 9px;
+    gap: 10px;
+    padding: 8px;
+  }
+
+  .match-page {
+    width: 100%;
+  }
+
+  .match-team {
+    min-width: 0;
+  }
+
+  .match-team-title {
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .match-team-patron {
+    width: 48px;
+    height: 48px;
   }
 
   .match-info-header,
@@ -407,7 +426,96 @@
   }
 
   .match-info-section {
+    min-width: 0;
+    padding: 10px 8px;
+  }
+
+  .match-table-scroll {
+    overflow: visible;
+  }
+
+  .match-scoreboard,
+  .match-scoreboard tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .match-scoreboard thead {
+    display: none;
+  }
+
+  .match-scoreboard tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 8px;
     padding: 10px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--surface-soft);
+  }
+
+  .match-scoreboard td {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .match-scoreboard-player-cell,
+  .match-scoreboard-items {
+    grid-column: 1 / -1;
+  }
+
+  .match-scoreboard-player {
+    min-width: 0;
+  }
+
+  .match-scoreboard-player img,
+  .match-scoreboard-player .hero-fallback {
+    width: 50px;
+    height: 50px;
+  }
+
+  .match-scoreboard-kda,
+  .match-scoreboard-networth {
+    display: flex;
+    min-height: 58px;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8px 10px;
+    border-radius: 5px;
+    background: var(--surface-raised);
+    text-align: center;
+  }
+
+  .match-scoreboard-kda::before,
+  .match-scoreboard-networth::before,
+  .match-scoreboard-items::before {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--muted);
+    content: attr(data-label);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .4px;
+    text-transform: uppercase;
+  }
+
+  .match-scoreboard-items {
+    min-width: 0;
+  }
+
+  .match-final-items {
+    width: 100%;
+  }
+
+  .match-chart {
+    max-width: 100%;
+  }
+
+  .match-chart .recharts-responsive-container {
+    height: 220px !important;
   }
 
   .match-item-lane {
@@ -422,6 +530,53 @@
   .match-death-extra {
     flex-basis: 100%;
     margin-left: 44px;
+  }
+}
+
+@media (max-width: 480px) {
+  .match-info-summary {
+    width: 100%;
+    gap: 8px 12px;
+  }
+
+  .match-info-section-heading {
+    flex-direction: column;
+  }
+
+  .match-scoreboard th {
+    padding: 7px 6px;
+  }
+
+  .match-scoreboard td {
+    padding: 0;
+  }
+
+  .match-scoreboard-player {
+    min-width: 0;
+  }
+
+  .match-scoreboard-player img,
+  .match-scoreboard-player .hero-fallback {
+    width: 44px;
+    height: 44px;
+  }
+
+  .match-final-items {
+    width: 100%;
+  }
+
+  .match-item-chip img {
+    width: 40px;
+    height: 40px;
+  }
+
+  .match-team-patron {
+    width: 52px;
+    height: 52px;
+  }
+
+  .match-award-grid {
+    grid-template-columns: 1fr;
   }
 }
 

@@ -77,12 +77,12 @@ function DamageSection({ players, metadata }: DamageSectionProps) {
       {hasMatrixData ? (
         <div className="match-chart">
           <ResponsiveContainer width="100%" height={260}>
-            <BarChart data={data} margin={{ top: 8, right: 12, bottom: 4, left: 8 }}>
+            <BarChart data={data} margin={{ top: 8, right: 6, bottom: 4, left: 0 }}>
               <CartesianGrid stroke="var(--line)" strokeDasharray="3 3" />
               <XAxis
                 dataKey="name"
-                tick={{ fill: 'var(--text-strong)', fontSize: 9 }}
-                interval={0}
+                tick={{ fill: 'var(--text-strong)', fontSize: 8 }}
+                interval="preserveStartEnd"
                 angle={-20}
                 textAnchor="end"
                 height={58}
