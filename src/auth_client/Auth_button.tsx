@@ -2,10 +2,20 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from './AuthContext';
 import { AuthModal } from './auth_modal';
+import useAPIprofile from '../components/API_request';
 import './auth.css';
 
 export function AuthButton() {
   const { user, isLoading, logout, updateSteamId } = useAuth(); //вся логика в провайдере; этот хук всего лишь обертка для предсказуемости и выявления ошибок на более ранних стадиях
+  const steamAccountId = user?.steamId?.trim() ?? '';
+  const {
+    players: steamProfiles,
+    loading: isSteamProfileLoading,
+    error: steamProfileError,
+  } = useAPIprofile(steamAccountId);
+  const steamProfile = steamProfiles.find(
+    (profile) => String(profile.account_id) === steamAccountId,
+  );
   const userMenuRef = useRef<HTMLDetailsElement>(null);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
   const [isAuthOpen, setIsAuthOpen] = useState(false);
@@ -63,13 +73,45 @@ export function AuthButton() {
   if (user) { //если юзер залогинен
     return (
       <details ref={userMenuRef} className="auth-user-menu">
-        <summary className="auth-user-menu__summary">
-          <span>{user.email}</span>
+        <summary
+          className="auth-user-menu__summary"
+          aria-label={`Аккаунт ${user.email}`}
+          title={steamProfile?.personaname ?? user.email}
+        >
+          {steamProfile?.avatarfull ? (
+            <img
+              src={steamProfile.avatarfull}
+              alt=""
+              className="topbar-player-avatar"
+            />
+          ) : (
+            <span className="topbar-player-avatar auth-user-menu__avatar-fallback" aria-hidden="true">
+              {user.email.charAt(0).toUpperCase()}
+            </span>
+          )}
+          <span className="auth-user-menu__email">
+            {steamProfile?.personaname ?? user.email}
+          </span>
         </summary>
         <div className="auth-user-menu__dropdown">
+          {isSteamProfileLoading && (
+            <p className="auth-user-menu__profile-status" role="status">
+              Загружается Steam-профиль…
+            </p>
+          )}
+          {steamProfileError && (
+            <p className="auth-user-menu__profile-status" role="status">
+              Не удалось загрузить Steam-профиль
+            </p>
+          )}
+          {!isSteamProfileLoading && user.steamId && !steamProfile && !steamProfileError && (
+            <p className="auth-user-menu__profile-status" role="status">
+              Steam-профиль по этому ID не найден
+            </p>
+          )}
           <form className="auth-steam-id-form" onSubmit={handleSteamIdSave}>
             <label className="auth-steam-id-form__label" htmlFor="auth-steam-id">
-              Steam ID
+              Steam ID3
             </label>
             <input
               id="auth-steam-id"

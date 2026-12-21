@@ -1,5 +1,6 @@
 .match-info-panel {
   display: grid;
+  min-width: 0;
   gap: 12px;
   margin: 8px 0 12px;
   padding: 14px;
@@ -67,11 +68,15 @@
 }
 
 .match-table-scroll {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
   overflow-x: auto;
 }
 
 .match-scoreboard {
   width: 100%;
+  min-width: 760px;
   border-collapse: collapse;
   text-align: left;
 }
@@ -253,6 +258,7 @@
 
 .match-death-list {
   display: grid;
+  min-width: 0;
   gap: 5px;
   max-height: 340px;
   overflow-y: auto;
@@ -260,6 +266,7 @@
 
 .match-death-event {
   display: flex;
+  min-width: 0;
   align-items: center;
   gap: 7px;
   min-height: 78px;
@@ -427,22 +434,123 @@
     padding: 10px;
   }
 
+  .match-scoreboard {
+    min-width: 720px;
+  }
+
   .match-item-lane {
     grid-template-columns: 1fr;
     gap: 4px;
   }
 
   .match-death-event {
-    flex-wrap: wrap;
+    display: grid;
+    width: 100%;
+    grid-template-columns: 38px 42px minmax(0, 1fr) auto 42px minmax(0, 1fr);
+    gap: 6px;
+    min-height: 0;
+    padding: 8px;
+  }
+
+  .match-death-event > :nth-child(1) {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .match-death-event > :nth-child(2) {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .match-death-event > :nth-child(3) {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .match-death-event > :nth-child(4) {
+    grid-column: 4;
+    grid-row: 1;
+  }
+
+  .match-death-event > :nth-child(5) {
+    grid-column: 5;
+    grid-row: 1;
+  }
+
+  .match-death-event > :nth-child(6) {
+    grid-column: 6;
+    grid-row: 1;
+  }
+
+  .match-death-event > :nth-child(7) {
+    grid-column: 2 / -1;
+    grid-row: 2;
+  }
+
+  .match-death-event img,
+  .match-death-event .hero-fallback {
+    width: 42px;
+    height: 42px;
+    font-size: 11px;
+  }
+
+  .match-death-name {
+    max-width: none;
+    font-size: 12px;
+  }
+
+  .match-death-separator,
+  .match-death-extra {
+    font-size: 11px;
   }
 
   .match-death-extra {
-    flex-basis: 100%;
-    margin-left: 58px;
+    margin-left: 0;
   }
 }
 
-.match-team { margin-bottom: 16px; }
+@media (max-width: 420px) {
+  .match-info-panel {
+    padding: 8px;
+  }
+
+  .match-info-section {
+    padding: 8px;
+  }
+
+  .match-item-lane-player img,
+  .match-item-lane-player .hero-fallback {
+    width: 48px;
+    height: 48px;
+  }
+
+  .match-item-event {
+    flex-basis: 82px;
+  }
+
+  .match-item-event img,
+  .match-item-placeholder {
+    width: 42px;
+    height: 42px;
+  }
+
+  .match-item-event-name {
+    max-width: 82px;
+  }
+
+  .match-objective-event {
+    flex-basis: 180px;
+  }
+
+  .match-award-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.match-team {
+  min-width: 0;
+  margin-bottom: 16px;
+}
 .match-team-title {
   display: flex;
   align-items: center;

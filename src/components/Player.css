@@ -549,15 +549,88 @@
   }
 
   .match-row {
-    grid-template-columns: 42px minmax(90px, 1fr) 78px 72px auto;
+    grid-template-columns: 42px minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    grid-template-areas:
+      "avatar hero kda"
+      "avatar result details";
+    gap: 6px 8px;
+    padding: 8px;
   }
 
-  .match-networth {
+  .match-row > img:first-child,
+  .match-row > .hero-fallback:first-child {
+    grid-area: avatar;
+  }
+
+  .match-row .match-hero {
+    grid-area: hero;
+  }
+
+  .match-row .match-kda {
+    grid-area: kda;
+    text-align: right;
+  }
+
+  .match-row .match-result {
+    grid-area: result;
+    justify-self: start;
+    padding: 5px 8px;
+  }
+
+  .match-row .match-details-toggle {
+    grid-area: details;
+    justify-self: end;
+  }
+
+  .match-row .match-networth {
     display: none;
+  }
+
+  .player-stat-section {
+    padding: 14px;
   }
 
   .hero-grid,
   .relation-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .player-tool {
+    padding: 16px 12px;
+  }
+
+  .player-metric-main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .player-metric-main > div:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .player-rank-card {
+    gap: 12px;
+    min-height: 0;
+    padding: 12px;
+  }
+
+  .player-rank-avatar {
+    width: 76px;
+    height: 76px;
+  }
+
+  .player-rank-card h3,
+  .player-section-heading h3 {
+    font-size: 16px;
+  }
+
+  .player-section-heading {
+    align-items: flex-start;
+  }
+
+  .recent-form {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }

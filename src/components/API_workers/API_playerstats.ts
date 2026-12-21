@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { deadlockApi } from '../API_request';
+import { RELATION_DISPLAY_LIMIT } from '../PlayerStats';
 import type {
   EnemyStatEntry,
   HeroAsset,
@@ -38,6 +39,16 @@ function getSettledData<T>(
   fallback: T,
 ): T {
   return result.status === 'fulfilled' ? result.value.data : fallback;
+}
+
+export function getRelationProfileIds(
+  mates: MateStatEntry[],
+  enemies: EnemyStatEntry[],
+): number[] {
+  return Array.from(new Set([
+    ...mates.slice(0, RELATION_DISPLAY_LIMIT).map((entry) => entry.mate_id),
+    ...enemies.slice(0, RELATION_DISPLAY_LIMIT).map((entry) => entry.enemy_id),
+  ]));
 }
 
 function usePlayerStats(accountId: string) {
@@ -86,10 +97,7 @@ function usePlayerStats(accountId: string) {
         const heroAssets = getSettledData<HeroAsset[]>(heroAssetsResult, []);
         const rankAssets = getSettledData<RankAsset[]>(rankAssetsResult, []);
 
-        const relationIds = Array.from(new Set([  //собирает id игроков
-          ...mates.map((entry) => entry.mate_id), //map берёт id из каждой записи Set удаляет повторы
-          ...enemies.map((entry) => entry.enemy_id),// Array.from превращает результат обратно в массив.
-        ]));
+        const relationIds = getRelationProfileIds(mates, enemies);
 
         let playerProfiles: Record<number, SteamProfileEntry> = {}; //массив ключ - id значение - стим профиль
         if (relationIds.length > 0) { //запрашивает профили только если список id не пуст

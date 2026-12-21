@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { RELATION_DISPLAY_LIMIT } from '../PlayerStats';
 import type {
   EnemyStatEntry,
   MateStatEntry,
@@ -39,7 +40,7 @@ function RelationSection({
       </div>
       {entries.length > 0 ? (
         <div className="relation-list">
-          {entries.slice(0, 5).map((entry) => {
+          {entries.slice(0, RELATION_DISPLAY_LIMIT).map((entry) => {
             const profile = playerProfiles[entry.id];
             return (
               <div className="relation-row" key={entry.id}>

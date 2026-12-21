@@ -38,6 +38,8 @@ export type EnemyStatEntry = {
   wins: number;
 };
 
+export const RELATION_DISPLAY_LIMIT = 5;
+
 export type HeroAsset = {
   id: number;
   name: string;
